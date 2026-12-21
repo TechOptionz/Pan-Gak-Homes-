@@ -1,18 +1,6 @@
 /* Decking: page-specific layout. Shared classes are global (src/styles). */
 
 /* ---------- the service ---------- */
-.intro {
-  padding-top: 20px;
-}
-.introLabel {
-  margin-bottom: 20px;
-}
-.introText {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
 /* ---------- materials ---------- */
 .matHead h2 {
   margin-top: 12px;
@@ -120,42 +108,7 @@
   margin-top: 2px;
 }
 
-/* ---------- scope ---------- */
-.scopeHead h2 {
-  margin-top: 12px;
-}
-.scopeRows {
-  margin-top: 28px;
-}
-.scopeRow :global(.snm) {
-  margin: 0;
-}
-.scopeRow p {
-  margin-top: 6px;
-}
-.scopeRow a {
-  text-underline-offset: 4px;
-}
-
 @media (min-width: 900px) {
-  .intro {
-    padding-top: 24px;
-  }
-  .introLabel {
-    grid-column: 1 / span 4;
-    margin-bottom: 0;
-  }
-  .introText {
-    grid-column: 6 / span 6;
-    gap: 24px;
-  }
-  .introText :global(.bl) {
-    max-width: 640px;
-  }
-  .introText :global(.b) {
-    max-width: 560px;
-  }
-
   .matHead {
     grid-column: 2 / span 8;
   }
@@ -232,31 +185,5 @@
   }
   .aliText {
     margin-top: 4px;
-  }
-
-  .scope {
-    align-items: start;
-  }
-  .scopeHead {
-    grid-column: 1 / span 4;
-  }
-  .scopeHead h2 {
-    margin-top: 16px;
-  }
-  .scopeRows {
-    grid-column: 5 / span 8;
-    margin-top: 0;
-  }
-  .scopeRow {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-  .scopeRow :global(.snm) {
-    grid-column: 1 / span 3;
-  }
-  .scopeRow p {
-    grid-column: 4 / span 5;
-    margin-top: 0;
   }
 }

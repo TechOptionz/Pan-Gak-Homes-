@@ -1,57 +1,211 @@
 /* Home: page-specific layout. Shared classes (type, grid, buttons, stages,
    process) are global; see src/styles. */
 
-/* ---------- hero ---------- */
+/* ---------- hero ----------
+   Photographs fill the window under the header and cross-fade (see
+   HeroSlides). The heading sits over their lower part, on a shade that deepens
+   towards the foot; a bar of controls runs along the bottom edge.
+
+   The section is a grid so that one set of markup serves both compositions.
+   Phone: the photograph covers the heading and the bar (rows 1 and 2), and the
+   lead and button follow on the page ground (row 3). Desktop: the photograph
+   covers everything. */
 .hero {
   position: relative;
-  padding-top: var(--hero-top);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows:
+    minmax(max(340px, calc(var(--vh) - var(--hdr-h) - 176px)), auto)
+    auto auto;
+  padding-top: var(--hdr-h);
+}
+.media {
+  grid-area: 1 / 1 / 3 / 2;
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+/* The photograph in view (.on) fades in over the one before it (.was), which
+   stays put underneath, so the picture never dips to the ground colour. */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.slide.on,
+.slide.was {
+  opacity: 1;
+}
+.slide.on {
+  z-index: 1;
+}
+.moved .slide.on {
+  animation: heroIn 1.4s ease both;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+  }
+}
+.zoom {
+  position: absolute;
+  inset: 0;
+}
+.zoom img {
+  object-fit: cover;
+  object-position: var(--opm, var(--op, 50% 50%));
+}
+/* Each photograph settles out of a slight zoom while it is shown. */
+:global(.live) .slide.on .zoom,
+:global(.live) .slide.was .zoom {
+  animation: heroSettle 9s var(--ease-out) both;
+}
+@keyframes heroSettle {
+  from {
+    transform: scale(1.03);
+  }
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(30, 24, 20, 0.86) 0%,
+    rgba(30, 24, 20, 0.66) 26%,
+    rgba(30, 24, 20, 0.28) 52%,
+    rgba(30, 24, 20, 0) 74%
+  );
+}
+/* On the phone the wrapper steps aside and its two halves are placed on the
+   section grid themselves. */
+@media (max-width: 899px) {
+  .heroBody {
+    display: contents;
+  }
+}
+.heroL {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  padding: 0 var(--gut) 20px;
+}
+.heroL :global(.lb) {
+  text-shadow:
+    0 0 2px rgba(30, 24, 20, 0.5),
+    0 0 14px rgba(30, 24, 20, 0.7);
 }
 .heroTitle {
   margin-top: 12px;
 }
-.lead {
-  margin-top: 20px;
+.heroR {
+  grid-area: 3 / 1;
+  padding: 28px var(--gut) 0;
+  color: var(--charcoal);
+}
+.heroR :focus-visible {
+  outline-color: var(--walnut);
 }
 .cta {
   margin-top: 24px;
 }
 
-/* The photograph rises into view on load, then, while the stage is pinned,
-   widens from the page margins to full bleed and settles out of a slight
-   zoom. --p is the scroll progress (see Motion); without motion it is 1 and
-   the photograph is simply shown. */
-.stage {
-  --p: 1;
-  --t: 1.6;
-  margin-top: 40px;
+/* The bar: which photograph is showing, then pause and the arrows. */
+.bar {
+  grid-area: 2 / 1;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 64px;
+  margin-inline: var(--gut);
+  border-top: 1px solid rgba(250, 248, 244, 0.26);
 }
-:global(.live) .stage {
-  --p: 0;
+.count {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
-.stage :global(.pin) {
+.segs {
+  display: flex;
+  min-width: 0;
+}
+/* A segment is a 2px line with a full-height press area around it. */
+.seg {
+  flex: 0 1 auto;
+  width: 34px;
+  min-width: 10px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.seg i {
   position: relative;
-  aspect-ratio: 4 / 5;
+  display: block;
+  width: 100%;
+  height: 2px;
   overflow: hidden;
+  background: rgba(250, 248, 244, 0.3);
+  transition: background 0.3s;
+}
+.seg:hover i {
+  background: rgba(250, 248, 244, 0.55);
+}
+.seg i.done {
   background: var(--ivory);
 }
-.frame {
+.seg b {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  clip-path: inset(0 calc((1 - var(--p)) * var(--gut)));
+  background: var(--ivory);
+  transform-origin: left;
 }
-.ph {
-  object-fit: cover;
-  object-position: 50% 44%;
-  transform: scale(calc(1.08 - var(--p) * 0.08));
+/* The line under the photograph in view fills while it is shown; when it is
+   full the next photograph comes in. Paused, or without motion, it is simply
+   full and nothing advances. */
+:global(.live) .bar:not(.paused) .seg b {
+  animation: heroLine 6.5s linear both;
 }
-:global(.live) .frame {
-  animation: rise 1.2s var(--ease-out) both;
-}
-@keyframes rise {
+@keyframes heroLine {
   from {
-    clip-path: inset(100% var(--gut) 0 var(--gut));
+    transform: scaleX(0);
   }
+}
+.ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pp {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+.pp:hover,
+.pp:focus-visible {
+  opacity: 1;
+}
+:global(html:not(.live)) .pp {
+  display: none;
 }
 
 /* ---------- about ---------- */
@@ -93,16 +247,44 @@
   position: relative;
   grid-area: 1 / 1;
 }
-.svTile .svName {
+/* The caption: the name, then (desktop) an arrow and the tile's number. On the
+   phone it lies over the foot of the photograph. */
+.svCap {
   grid-area: 1 / 1;
   align-self: end;
   z-index: 1;
+  display: flex;
+  align-items: center;
   padding: 0 16px 14px;
+}
+.svTile .svName {
   color: var(--ivory);
   font-weight: 500;
 }
+.svTile .svGo,
+.svNo {
+  display: none;
+}
 .svDesc {
   margin-top: 10px;
+}
+/* The caption follows its photograph in: it waits until the photograph has
+   been uncovered (the class "in", added by <Motion>). */
+@supports selector(:has(*)) {
+  :global(.live) .svCap,
+  :global(.live) .svDesc {
+    transition:
+      opacity 0.8s ease 0.35s,
+      transform 1s var(--ease-out) 0.35s;
+  }
+  :global(.live) .svDesc {
+    transition-delay: 0.45s;
+  }
+  :global(.live) .svTile:not(:has(:global(.in))) .svCap,
+  :global(.live) .svTile:not(:has(:global(.in))) .svDesc {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 /* ---------- precision / craft ---------- */
@@ -120,15 +302,15 @@
   overflow: hidden;
   background: var(--ivory);
 }
+/* The window is the box itself, so the photograph is fitted to it and grows
+   with it. Clipping a full-bleed image instead shows only its middle fifth. */
 .pcWin {
   position: absolute;
-  inset: 0;
-  clip-path: inset(calc((1 - var(--p)) * var(--iy)) calc((1 - var(--p)) * var(--ix)));
+  inset: calc((1 - var(--p)) * var(--iy)) calc((1 - var(--p)) * var(--ix));
 }
 .pcWin img {
   object-fit: cover;
-  object-position: 50% 62%;
-  transform: scale(calc(1.25 - var(--p) * 0.25));
+  object-position: 64% 62%;
 }
 .pcHead {
   margin: 0;
@@ -186,34 +368,93 @@
 }
 
 @media (min-width: 900px) {
-  .heroGrid {
+  .hero {
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: var(--vh);
+    min-height: 600px;
+    max-height: 1180px;
+  }
+  .media {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  /* Here the shade belongs to the text, not to the photograph: it starts a
+     little above the label and runs down behind the bar, so the words are
+     backed the same way however tall the window is. */
+  .shade {
+    display: none;
+  }
+  .heroBody {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: end;
     align-items: end;
+    z-index: 1;
+    padding-bottom: 40px;
+  }
+  .heroBody::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -160px 0 -76px;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(30, 24, 20, 0.88) 0%,
+      rgba(30, 24, 20, 0.7) 28%,
+      rgba(30, 24, 20, 0.5) 56%,
+      rgba(30, 24, 20, 0.3) 78%,
+      rgba(30, 24, 20, 0) 100%
+    );
   }
   .heroL {
+    grid-area: auto;
     grid-column: 1 / span 8;
+    padding: 0;
   }
   .heroTitle {
     margin-top: 16px;
     white-space: nowrap;
   }
   .heroR {
+    grid-area: auto;
     grid-column: 9 / span 4;
-    padding-bottom: 12px;
+    padding: 0 0 12px;
     display: flex;
     flex-direction: column;
     gap: 24px;
     align-items: flex-start;
+    color: var(--ivory);
   }
-  .lead,
+  .heroR :focus-visible {
+    outline-color: var(--champagne);
+  }
+  .lead {
+    text-shadow: 0 1px 24px rgba(30, 24, 20, 0.45);
+  }
   .cta {
     margin-top: 0;
   }
-  .stage {
-    margin-top: 56px;
+  /* On the photograph the button is ivory, so it reads as the one action. */
+  .cta :global(a.btn) {
+    background: var(--ivory);
+    color: var(--walnut);
   }
-  .stage :global(.pin) {
-    aspect-ratio: auto;
-    height: clamp(420px, 69vh, 620px);
+  .cta :global(a.btn):hover,
+  .cta :global(a.btn):focus-visible {
+    background: var(--champagne);
+    color: var(--charcoal);
+  }
+  .bar {
+    grid-area: 2 / 1;
+    height: 76px;
+    gap: 24px;
+  }
+  .count {
+    gap: 16px;
+  }
+  .seg {
+    width: 64px;
+    padding: 0 4px;
   }
 
   .aboutGrid {
@@ -284,16 +525,82 @@
   .svTile {
     display: block;
   }
+  /* Under the photograph: name and number on a hairline. On hover the arrow
+     comes in beside the name and a walnut line is drawn along the hairline. */
+  .svCap {
+    position: relative;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .svCap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--walnut);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease-io);
+  }
   .svTile .svName {
-    padding: 0;
-    margin-top: 16px;
     color: var(--walnut);
+  }
+  .svTile .svGo {
+    display: block;
+    color: var(--walnut);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s var(--ease-out);
+  }
+  .svNo {
+    display: block;
+    margin-left: auto;
+    color: var(--bronze-deep);
   }
   .svTile :global(.tn) {
     display: none;
   }
   .svDesc {
-    margin-top: 4px;
+    margin-top: 12px;
+    max-width: 44ch;
+  }
+  .svTile:focus-visible .svCap::after {
+    transform: scaleX(1);
+  }
+  .svTile:focus-visible .svGo {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .svTile:hover .svCap::after {
+      transform: scaleX(1);
+    }
+    .svTile:hover .svGo {
+      opacity: 1;
+      transform: none;
+    }
+    /* the tile under the pointer keeps its strength; the others step back */
+    .svTile {
+      transition: opacity 0.5s ease;
+    }
+    .svGrid:has(.svTile:hover) .svTile:not(:hover) {
+      opacity: 0.66;
+    }
+  }
+  /* tiles that share a row are uncovered one after another */
+  :global(.live) .t2 :global(.im[data-im].in .imz),
+  :global(.live) .t6 :global(.im[data-im].in .imz) {
+    transition-delay: 0.12s;
+  }
+  :global(.live) .t4 :global(.im[data-im].in .imz),
+  :global(.live) .t5 :global(.im[data-im].in .imz) {
+    transition-delay: 0.24s;
   }
   .t1 {
     grid-column: 1 / span 4;

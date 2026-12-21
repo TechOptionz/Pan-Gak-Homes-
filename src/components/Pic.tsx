@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { cx } from "@/lib/ui";
 
 /**
- * The nine stand-in photographs. Replace the files in /public/images (same
+ * The stand-in photographs. Replace the files in /public/images (same
  * names) or point `src` at new entries here before go-live.
  */
 export const photos = {
@@ -14,7 +14,6 @@ export const photos = {
   p5: { file: "/images/p5.jpg", alt: "Timber deck boards in raking light" },
   p6: { file: "/images/p6.jpg", alt: "Oak staircase and balustrade" },
   p7: { file: "/images/p7.jpg", alt: "Hands planing a length of timber at the bench" },
-  p8: { file: "/images/p8.jpg", alt: "Dovetail joint at close range" },
   p9: { file: "/images/p9.jpg", alt: "Turned oak newel post and handrail" },
 
   // Stock stand-ins added later. Sources and credits: stock-originals/credits.csv.
@@ -65,6 +64,20 @@ export const photos = {
     alt: "Hand planes and chisels hung on a workshop wall",
   },
   "bench-03": { file: "/images/bench-03.jpg", alt: "Hand plane resting among wood shavings" },
+
+  // Also used by image slots (src/content/images.ts), under their slot names.
+  "oak-stair": {
+    file: "/images/closing-projects-1.jpg",
+    alt: "Oak staircase with a timber handrail beside a tall window",
+  },
+  "oak-door": {
+    file: "/images/closing-projects-2.jpg",
+    alt: "Oak front door with a brass pull handle, set in vertical timber cladding",
+  },
+  "deck-house": {
+    file: "/images/hero-projects.jpg",
+    alt: "Timber-clad single-storey house with a wide timber deck at golden hour",
+  },
 } as const;
 
 export type PhotoId = keyof typeof photos;

@@ -10,6 +10,7 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/chrome.css";
 import "@/styles/blocks.css";
+import "@/styles/hero.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],

@@ -7,6 +7,7 @@ import { OtherServices } from "@/components/OtherServices";
 import { PageHero } from "@/components/PageHero";
 import { Pic, Tint, type PicProps } from "@/components/Pic";
 import { Plates } from "@/components/Plates";
+import { serviceHero } from "@/content/services";
 import { cx } from "@/lib/ui";
 import s from "./finish-carpentry.module.css";
 
@@ -29,7 +30,6 @@ const plates: PicProps[] = [
   { src: "p9", pos: "30% 45%" },
   { src: "bench-01", pos: "55% 50%", zoom: 1.2 },
   { src: "bench-03", pos: "60% 50%" },
-  { src: "bench-02", pos: "80% 70%", zoom: 1.3 },
   { src: "decking-01", pos: "40% 88%" },
 ];
 
@@ -39,7 +39,7 @@ const makes: { name: string; note: string; cls: string; photo: PicProps }[] = [
     name: "Doors, frames and architraves",
     note: "Hung, fitted and trimmed",
     cls: s.m1,
-    photo: { src: "exterior-01", ratio: "4/5", pos: "56% 64%", zoom: 1.9 },
+    photo: { src: "oak-door", ratio: "4/5", pos: "50% 45%" },
   },
   {
     name: "Stairs and balustrades",
@@ -57,7 +57,7 @@ const makes: { name: string; note: string; cls: string; photo: PicProps }[] = [
     name: "Wall and ceiling linings",
     note: "Timber panelling, battens and lining boards",
     cls: s.m4,
-    photo: { src: "p1", ratio: "3/4", pos: "42% 48%", zoom: 1.9 },
+    photo: { src: "p3", ratio: "3/4", pos: "30% 0%", zoom: 1.2 },
   },
 ];
 
@@ -75,11 +75,11 @@ export default function FinishCarpentryPage() {
   return (
     <>
       <PageHero
-        label="Finish Carpentry"
-        lines={["The last ten per cent", "that everyone sees."]}
-        mLines={["The last ten", "per cent that", "everyone sees."]}
-        image={{ src: "p8", pos: "52% 45%", zoom: 1.15 }}
-        service={SERVICE}
+        variant="cover"
+        {...serviceHero(SERVICE)}
+        lines={["The last ten per cent", <em key="a">that everyone sees.</em>]}
+        mLines={["The last ten", "per cent that", <em key="a">everyone sees.</em>]}
+        image={{ src: "bench-02", pos: "50% 40%" }}
       />
 
       {/* ---------- The service ---------- */}
@@ -150,7 +150,7 @@ export default function FinishCarpentryPage() {
 
       {/* ---------- Materials ---------- */}
       <section className={cx("dk wn", s.band)}>
-        <Pic src="exterior-02" pos="45% 52%" zoom={2} fill reveal sizes="100vw" />
+        <Pic src="exterior-02" pos="45% 52%" zoom={1.3} fill reveal sizes="100vw" />
         <Tint o={0.72} />
         <div className={s.bandText}>
           <div className="lb c-cp">Materials</div>

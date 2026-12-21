@@ -75,10 +75,14 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <PageHero
+        variant="cover"
         label={project.title}
+        parent={{ href: "/projects", label: "Projects" }}
         lines={project.headline}
         mLines={project.headlineMobile}
         image={{ src: project.cover.src, alt: project.cover.alt, pos: project.cover.pos }}
+        count={project.year}
+        note={project.services.join(", ")}
       />
 
       <div className={cx("mx", s.back)}>

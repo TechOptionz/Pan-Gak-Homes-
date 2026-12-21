@@ -34,8 +34,10 @@
   color: var(--walnut);
   transition: transform 0.4s var(--ease-io);
 }
-.fq button:hover .ic {
-  transform: rotate(90deg);
+@media (hover: hover) {
+  .fq button:hover .ic {
+    transform: rotate(90deg);
+  }
 }
 .fq button[aria-expanded="true"] .ic {
   transform: rotate(45deg);
@@ -121,8 +123,9 @@
   height: 56px;
 }
 @media (min-width: 900px) {
+  /* tall enough that the photograph reads as a room, not a strip */
   .os {
-    height: 560px;
+    height: clamp(620px, 84vh, 860px);
     overflow: hidden;
     padding: 0;
   }
@@ -152,7 +155,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
+    gap: 10px;
   }
   .osn {
     display: flex;
@@ -257,70 +260,6 @@
   }
 }
 
-/* ---------- page hero ----------
-   The one hero used on every page: label, display heading, lead and button,
-   then a wide photograph. */
-.hero {
-  position: relative;
-  padding-top: var(--hero-top);
-}
-.hero-h {
-  margin-top: 12px;
-}
-.hero-lead {
-  margin-top: 20px;
-}
-.hero-lead > * + * {
-  margin-top: 12px;
-}
-.hero-cta {
-  margin-top: 24px;
-}
-.hero-im {
-  position: relative;
-  margin-top: 40px;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--beige);
-}
-.hero-plain {
-  padding-bottom: 48px;
-}
-@media (min-width: 900px) {
-  .hero-t {
-    align-items: end;
-  }
-  .hero-l {
-    grid-column: 1 / span 8;
-  }
-  .hero-l.wide {
-    grid-column: 1 / span 11;
-  }
-  .hero-h {
-    margin-top: 16px;
-  }
-  .hero-r {
-    grid-column: 9 / span 4;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    padding-bottom: 12px;
-  }
-  .hero-lead,
-  .hero-cta {
-    margin-top: 0;
-  }
-  .hero-im {
-    margin-top: 56px;
-    aspect-ratio: auto;
-    height: clamp(420px, 69vh, 620px);
-  }
-  .hero-plain {
-    padding-bottom: 72px;
-  }
-}
-
 /* ---------- closing photograph ---------- */
 .cph {
   position: relative;
@@ -406,16 +345,24 @@
   text-decoration: none;
   transition: background 0.3s;
 }
-.row:hover,
 .row:focus-visible {
   background: rgba(91, 58, 41, 0.05);
+}
+@media (hover: hover) {
+  .row:hover {
+    background: rgba(91, 58, 41, 0.05);
+  }
 }
 .dk .row {
   border-color: var(--hair-dk);
 }
-.dk .row:hover,
 .dk .row:focus-visible {
   background: rgba(250, 248, 244, 0.06);
+}
+@media (hover: hover) {
+  .dk .row:hover {
+    background: rgba(250, 248, 244, 0.06);
+  }
 }
 @media (min-width: 900px) {
   .srow {
@@ -429,6 +376,147 @@
   .pts {
     margin-top: 0;
     gap: 4px 28px;
+  }
+}
+
+/* ---------- statement (<Statement>) ----------
+   A label, then the heading on the left and its text on the right. */
+.stm {
+  padding-top: 20px;
+}
+.stml {
+  margin-bottom: 20px;
+}
+/* phone: the heading keeps the quieter size it was set at */
+.stmh.h2 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.stmb {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+@media (min-width: 900px) {
+  .stm {
+    padding-top: 24px;
+    row-gap: 24px;
+    align-items: start;
+  }
+  .stml {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+  .stmh {
+    grid-column: 1 / span 7;
+  }
+  .stmh.h2 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .stmb {
+    grid-column: 8 / span 5;
+    gap: 24px;
+    margin-top: 0;
+    padding-top: 8px;
+  }
+}
+
+/* ---------- scope list (<ScopeList>) ----------
+   A heading on the left, a numbered list of ruled rows on the right. Each row
+   is number, name, then the text with its points under it. */
+.scph h2 {
+  margin-top: 12px;
+}
+.scph p {
+  margin-top: 14px;
+  max-width: 340px;
+}
+.scpl {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hair);
+}
+.scpr {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 8px;
+  padding: 22px 0 24px;
+}
+.scpn {
+  grid-row: 1 / span 2;
+  padding-top: 6px;
+}
+.scpr .snm {
+  margin: 0;
+}
+.scpb {
+  grid-column: 2;
+  margin-top: 6px;
+}
+.scpb a {
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.scpr .pts {
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.scpr .pts li::before {
+  width: 8px;
+}
+@media (min-width: 900px) {
+  .scp {
+    align-items: start;
+  }
+  .scph {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: max(48px, calc(var(--hdr-off) + 32px));
+    transition: top 0.45s var(--ease-out);
+  }
+  .scph h2 {
+    margin-top: 16px;
+  }
+  .scph p {
+    margin-top: 20px;
+  }
+  .scpl {
+    grid-column: 5 / span 8;
+    margin-top: 0;
+  }
+  .scpr {
+    grid-template-columns: 48px minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 24px;
+    padding: 34px 0 36px;
+  }
+  .scpn {
+    grid-row: auto;
+    padding-top: 7px;
+  }
+  .scpb {
+    grid-column: auto;
+    margin-top: 0;
+  }
+  .scpb > p {
+    max-width: 520px;
+  }
+  .scpr .pts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hair);
   }
 }
 
@@ -546,7 +634,8 @@
 }
 
 /* ---------- process ----------
-   Desktop with motion: a horizontal track driven by vertical scroll.
+   Desktop with motion: a horizontal track driven by vertical scroll, with the
+   step names along the foot (.prn).
    Desktop without motion: a three-column grid.
    Phone: a vertical list with a line (.mpl) or a swipe row (.snap). */
 .s-pr {
@@ -565,8 +654,11 @@
   justify-content: space-between;
   flex: 1;
 }
-.prl,
-.skip {
+/* the step names, the skip link and the large numerals belong to the pinned
+   desktop composition only */
+.prn,
+.skip,
+.stn {
   display: none;
 }
 .trk {
@@ -660,24 +752,13 @@
     justify-content: flex-start;
     flex: none;
   }
-  .prl {
-    display: block;
-    margin: 20px var(--gut) 0;
-    height: 1px;
-    background: var(--hair-dk);
-  }
-  .prl i {
-    display: block;
-    height: 1px;
-    width: 100%;
-    background: var(--bronze);
-    transform-origin: left;
-  }
   .trk {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 56px 24px;
-    padding: 48px var(--gut) 0;
+    margin: 20px var(--gut) 0;
+    padding: 48px 0 0;
+    border-top: 1px solid var(--hair-dk);
   }
   .stp .im {
     aspect-ratio: 3 / 2;
@@ -717,49 +798,192 @@
     grid-column: 1 / span 5;
     grid-row: 1;
   }
-  /* images inside the track are not revealed one by one */
-  .live .trk .im[data-im]:not(.in) .imz {
-    clip-path: none;
-    transform: none;
-  }
-  .live .trk .im[data-im]:not(.in) {
-    background: var(--beige);
-  }
+
+  /* ----- pinned: heading row, the track in the room between, step names ----- */
   .live .skip {
     display: inline-flex;
   }
+  /* --ph is the height of a step: its photograph, and the text column beside
+     it. It is what is left of the window after the two rows and some air. */
   .live .s-pr .pin {
-    padding: 40px 0 0;
+    --ph: min(660px, calc(var(--vh) - 290px));
+    display: flex;
+    flex-direction: column;
+    padding: 36px 0 0;
   }
   .live .trk {
     display: flex;
-    gap: 120px;
+    gap: 112px;
     width: max-content;
-    padding: 56px var(--gut) 0;
+    margin: 0;
+    padding: 0 var(--gut);
+    border: 0;
     will-change: transform;
+  }
+  .live .s-pr .pin > .trk,
+  .live .s-pr .pin > .snapbox {
+    margin-block: auto;
   }
   .live .stp,
   .live .stp.end {
     display: flex;
     gap: 48px;
-    align-items: flex-end;
+    align-items: stretch;
     flex: none;
     border: 0;
     padding: 0;
   }
   .live .stp .im,
   .live .stp.end .im {
-    aspect-ratio: 4 / 5;
-    width: min(448px, calc((var(--vh) - 330px) * 0.8));
     flex: none;
+    height: var(--ph);
+    width: calc(var(--ph) * 0.8);
+    aspect-ratio: auto;
   }
   .live .stp.end .im {
-    aspect-ratio: 3 / 2;
-    width: min(840px, calc((var(--vh) - 330px) * 1.5));
+    width: calc(var(--ph) * 1.5);
   }
   .live .stp .tx {
-    width: 420px;
+    width: 400px;
     flex: none;
-    padding: 0 0 4px;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 0 0 2px;
+  }
+
+  /* The step's number, set large at the head of the text column. It stands in
+     for the small label, which is kept for the grid and the phone. */
+  .live .stp:not(.end) .tx > .lb {
+    display: none;
+  }
+  .live .stp:not(.end) .sth::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    margin-bottom: 24px;
+    background: var(--bronze);
+  }
+
+  /* Entrances. <Motion> marks a step `on` once it has come into the window,
+     and writes --x: how far the step is from the middle of the window, in
+     window widths (negative to the left). The photograph is uncovered from
+     its leading edge and drifts a little inside its frame as it crosses; the
+     text follows it in. */
+  .live .s-pr .trk .stp .im {
+    transition: clip-path 1.3s var(--ease-out);
+  }
+  .live .s-pr .trk .stp:not(.on) .im {
+    clip-path: inset(0 100% 0 0);
+  }
+  .live .s-pr .trk .stp .im .imz {
+    clip-path: none;
+    transition: none;
+    transform: translate3d(calc(var(--x, 0) * -4.5%), 0, 0) scale(1.1);
+  }
+  .live .s-pr .trk .stp .tx > * {
+    transition:
+      opacity 0.9s ease 0.2s,
+      transform 1.1s var(--ease-out) 0.2s;
+  }
+  .live .s-pr .trk .stp .tx > :nth-child(n + 4) {
+    transition-delay: 0.3s;
+  }
+  .live .s-pr .trk .stp .tx > :nth-child(n + 5) {
+    transition-delay: 0.4s;
+  }
+  .live .s-pr .trk .stp:not(.on) .tx > * {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  .live .s-pr .trk .stp .tx > .stn {
+    display: block;
+    margin: 0 0 auto -0.04em;
+    font-size: calc(var(--ph) * 0.34);
+    line-height: 0.72;
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.02em;
+    color: var(--champagne);
+    opacity: 0.2;
+    transform: translate3d(calc(var(--x, 0) * 64px), 0, 0);
+    transition: opacity 1.4s ease 0.1s;
+  }
+  .live .s-pr .trk .stp:not(.on) .tx > .stn {
+    opacity: 0;
+  }
+
+  /* ----- the step names along the foot ----- */
+  .live .prn {
+    display: block;
+    padding: 0 var(--gut) 18px;
+  }
+  .prn .prl {
+    height: 1px;
+    background: var(--hair-dk);
+  }
+  .prn .prl i {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--bronze);
+    transform-origin: left;
+    transform: scaleX(0.02);
+  }
+  .prn ol {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .prn li {
+    position: relative;
+  }
+  /* a tick on the line where each step begins */
+  .prn li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 1px;
+    height: 7px;
+    background: rgba(228, 203, 166, 0.5);
+  }
+  .prn button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    padding: 16px 16px 12px 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: 500 14px/1.3 var(--sans);
+    letter-spacing: 0.01em;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
+  }
+  .prn button .lb {
+    color: var(--bronze);
+  }
+  .prn button[aria-current],
+  .prn button:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .prn button:hover {
+      opacity: 1;
+    }
+  }
+}
+/* A window too low for the numeral and the text together: the text wins. */
+@media (min-width: 900px) and (max-height: 640px) {
+  .live .s-pr .trk .stp .tx > .stn {
+    display: none;
   }
 }

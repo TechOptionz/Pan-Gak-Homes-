@@ -15,7 +15,11 @@ export default function QuotePage() {
     <>
       <PageHero
         id="quote"
-        lines={["Request a quote"]}
+        lines={[
+          <>
+            Request <em>a quote</em>
+          </>,
+        ]}
         lead={<p>Tell us what you need and we will reply with the next step.</p>}
         cta={false}
       />

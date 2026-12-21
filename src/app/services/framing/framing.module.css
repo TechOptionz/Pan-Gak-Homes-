@@ -1,19 +1,5 @@
 /* Framing: page-specific layout. Shared classes are global (src/styles). */
 
-/* ---------- scope ---------- */
-.scope {
-  margin: 16px 0 0;
-}
-.scopeRow {
-  padding-block: 16px;
-}
-.scopeRow dt {
-  font-weight: 600;
-}
-.scopeRow dd {
-  margin: 2px 0 0;
-}
-
 /* ---------- photographs ---------- */
 .photos {
   padding-bottom: 64px;
@@ -30,17 +16,6 @@
 }
 
 /* ---------- trade ---------- */
-.trade {
-  padding-top: 20px;
-}
-.tradeLabel {
-  margin-bottom: 20px;
-}
-.tradeText {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 .from {
   list-style: none;
   margin: 0;
@@ -88,32 +63,6 @@
 }
 
 @media (min-width: 900px) {
-  .scopeHead {
-    padding-bottom: 12px;
-  }
-  .scopeHead > :first-child {
-    grid-column: 1 / span 5;
-  }
-  .scopeHead > :last-child {
-    grid-column: 6 / span 7;
-  }
-  .scope {
-    margin-top: 0;
-  }
-  .scopeRow {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
-    padding-block: 20px;
-  }
-  .scopeRow dt {
-    grid-column: 1 / span 5;
-  }
-  .scopeRow dd {
-    grid-column: 6 / span 7;
-    margin-top: 0;
-  }
-
   .photos {
     padding-bottom: 104px;
   }
@@ -135,20 +84,6 @@
     margin-left: 0;
   }
 
-  .trade {
-    padding-top: 24px;
-  }
-  .tradeLabel {
-    grid-column: 1 / span 4;
-    margin-bottom: 0;
-  }
-  .tradeText {
-    grid-column: 6 / span 6;
-    gap: 24px;
-  }
-  .tradeText :global(.bl) {
-    max-width: 640px;
-  }
   .from,
   .from + :global(.hr) {
     max-width: 560px;

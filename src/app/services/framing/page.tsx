@@ -6,7 +6,10 @@ import { OtherServices } from "@/components/OtherServices";
 import { PageHero } from "@/components/PageHero";
 import { Pic } from "@/components/Pic";
 import { QuoteLink } from "@/components/QuoteLink";
+import { ScopeList, type ScopeRow } from "@/components/ScopeList";
+import { Statement } from "@/components/Statement";
 import { Slot } from "@/components/Slot";
+import { serviceHero } from "@/content/services";
 import { cx } from "@/lib/ui";
 import s from "./framing.module.css";
 
@@ -17,12 +20,12 @@ export const metadata: Metadata = {
 
 const SERVICE = "Framing";
 
-const scope: [string, string][] = [
-  ["Wall frames", "Plates, studs, noggings, lintels, bracing"],
-  ["Floor systems", "Bearers, joists, sheet flooring"],
-  ["Roof framing", "Rafters, ridges, ceiling joists; truss installation"],
-  ["Structural beams and posts", "Supply and installation to the engineer’s design"],
-  ["Commercial partitions", "Internal framing for fit-outs"],
+const scope: ScopeRow[] = [
+  { name: "Wall frames", text: "Plates, studs, noggings, lintels, bracing" },
+  { name: "Floor systems", text: "Bearers, joists, sheet flooring" },
+  { name: "Roof framing", text: "Rafters, ridges, ceiling joists; truss installation" },
+  { name: "Structural beams and posts", text: "Supply and installation to the engineer’s design" },
+  { name: "Commercial partitions", text: "Internal framing for fit-outs" },
 ];
 
 const workFrom = ["Architectural drawings", "Engineering", "Your programme"];
@@ -48,33 +51,23 @@ export default function FramingPage() {
   return (
     <>
       <PageHero
-        label="Framing"
-        lines={["Straight, plumb", "and square."]}
+        variant="split"
+        flip
+        {...serviceHero(SERVICE)}
+        lines={["Straight, plumb", <em key="a">and square.</em>]}
         lead="The frame is the part of a building nobody sees and everything depends on. We set out and build timber frames for new homes, extensions and commercial interiors, to the drawings and to the line."
         image={{ src: "p4", pos: "50% 10%" }}
-        service={SERVICE}
       />
 
       {/* ---------- Scope ---------- */}
       <section className="sec">
-        <div className={cx("g12", s.scopeHead)}>
-          <div className="lb">
-            Scope · <span className="d-only">Element</span>
-            <span className="m-only">What is included</span>
-          </div>
-          <div className="lb d-only">What is included</div>
-        </div>
-        <dl className={cx("mx", s.scope)}>
-          {scope.map(([name, text]) => (
-            <div className={cx("srow b", s.scopeRow)} data-fd key={name}>
-              <dt>{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mx">
-          <div className="hr" />
-        </div>
+        <ScopeList
+          label="Scope"
+          title={["What is", "included"]}
+          mTitle={["What is included"]}
+          lead="Every part of the frame, built to the drawings."
+          rows={scope}
+        />
       </section>
 
       {/* ---------- Photographs ---------- */}
@@ -108,31 +101,25 @@ export default function FramingPage() {
         <div className="mx">
           <div className="hr" />
         </div>
-        <div className={cx("g12", s.trade)}>
-          <div className={cx("lb", s.tradeLabel)}>Trade</div>
-          <div className={s.tradeText}>
-            <h2 className="se h3" data-rv>
-              <Lines d={["Send the drawings.", "We will price the frame."]} />
-            </h2>
-            <p className="bl" data-fd>
-              We work from architectural and engineering drawings, fit into your programme and
-              coordinate with the trades that follow.
-            </p>
-            <div data-fd>
-              <ul className={s.from}>
-                {workFrom.map((item) => (
-                  <li className="b" key={item}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="hr" />
-              <div className={s.tradeCta}>
-                <QuoteLink service={SERVICE}>Send drawings for pricing</QuoteLink>
-              </div>
+        <Statement label="Trade" title={["Send the drawings.", "We will price the frame."]}>
+          <p className="bl" data-fd>
+            We work from architectural and engineering drawings, fit into your programme and
+            coordinate with the trades that follow.
+          </p>
+          <div data-fd>
+            <ul className={s.from}>
+              {workFrom.map((item) => (
+                <li className="b" key={item}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="hr" />
+            <div className={s.tradeCta}>
+              <QuoteLink service={SERVICE}>Send drawings for pricing</QuoteLink>
             </div>
           </div>
-        </div>
+        </Statement>
       </section>
 
       {/* ---------- Set out. Stand. Check.: a staggered run, one frame per stage ---------- */}
@@ -169,7 +156,7 @@ export default function FramingPage() {
       <ClosingPanel
         label="Price a frame"
         lines={["Send the drawings.", "We will price the frame."]}
-        mLines={["Send the", "drawings. We will", "price the frame."]}
+        mLines={["Send the drawings.", "We will price", "the frame."]}
         slot="framing"
         service={SERVICE}
       />

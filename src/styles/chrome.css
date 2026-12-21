@@ -40,7 +40,7 @@
 }
 .hlock {
   display: block;
-  height: 52px;
+  height: 44px;
   width: auto;
 }
 .hnav,
@@ -106,11 +106,15 @@
   text-decoration: none;
   transition: transform 0.3s;
 }
-.mp:hover,
 .mp:focus-visible,
-.ms:hover,
 .ms:focus-visible {
   transform: translateX(6px);
+}
+@media (hover: hover) {
+  .mp:hover,
+  .ms:hover {
+    transform: translateX(6px);
+  }
 }
 .mp[aria-current]::before,
 .mtg.cur::before {
@@ -202,8 +206,12 @@
   .hdr .menu {
     display: none;
   }
+  /* Scales with the window so the links keep their room on a narrow desktop. */
+  .hlogo {
+    padding-right: 16px;
+  }
   .hlock {
-    height: 68px;
+    height: clamp(38px, calc(38px + (100vw - 900px) * 0.16), 60px);
   }
   .hnav {
     display: flex;
@@ -241,18 +249,26 @@
     transform-origin: left;
     transition: transform 0.4s var(--ease-io);
   }
-  .hl:hover,
   .hl[aria-current],
   .hl[aria-expanded="true"],
   .hl.cur {
     color: var(--walnut);
   }
-  .hl:hover span::after,
+  @media (hover: hover) {
+    .hl:hover {
+      color: var(--walnut);
+    }
+  }
   .hl:focus-visible span::after,
   .hl[aria-current] span::after,
   .hl[aria-expanded="true"] span::after,
   .hl.cur span::after {
     transform: scaleX(1);
+  }
+  @media (hover: hover) {
+    .hl:hover span::after {
+      transform: scaleX(1);
+    }
   }
   .hl .ic {
     transition: transform 0.3s var(--ease-io);
@@ -298,10 +314,15 @@
       background 0.2s,
       color 0.2s;
   }
-  .hdi:hover,
   .hdi:focus-visible {
     background: var(--beige);
     color: var(--walnut);
+  }
+  @media (hover: hover) {
+    .hdi:hover {
+      background: var(--beige);
+      color: var(--walnut);
+    }
   }
   .hdi[aria-current] {
     color: var(--walnut);
@@ -315,9 +336,13 @@
     font: 600 14px/1 var(--sans);
     letter-spacing: 0.04em;
   }
-  .hdi.all:hover .ar,
   .hdi.all:focus-visible .ar {
     transform: translateX(6px);
+  }
+  @media (hover: hover) {
+    .hdi.all:hover .ar {
+      transform: translateX(6px);
+    }
   }
   .hq {
     display: inline-flex;
@@ -328,9 +353,13 @@
 }
 /* Without scripts the dropdown still opens, on hover or keyboard focus. */
 @media (min-width: 900px) {
-  html:not(.js) .hsv:hover .hdd,
   html:not(.js) .hsv:focus-within .hdd {
     display: block !important;
+  }
+  @media (hover: hover) {
+    html:not(.js) .hsv:hover .hdd {
+      display: block !important;
+    }
   }
 }
 
@@ -690,9 +719,13 @@
   width: 28px;
   height: auto;
 }
-.ft .big:hover .ar,
 .ft .big:focus-visible .ar {
   transform: translateX(10px);
+}
+@media (hover: hover) {
+  .ft .big:hover .ar {
+    transform: translateX(10px);
+  }
 }
 .fsv,
 .fco {
@@ -734,9 +767,13 @@
   text-decoration: none;
   transition: transform 0.3s;
 }
-.fl:hover,
 .fl:focus-visible {
   transform: translateX(6px);
+}
+@media (hover: hover) {
+  .fl:hover {
+    transform: translateX(6px);
+  }
 }
 .fend {
   padding: 12px var(--gut) 0;

@@ -6,8 +6,12 @@ import { Lines } from "@/components/Lines";
 import { OtherServices } from "@/components/OtherServices";
 import { PageHero } from "@/components/PageHero";
 import { Pic, type PicProps } from "@/components/Pic";
+import { ProcessNav } from "@/components/ProcessNav";
 import { QuoteLink } from "@/components/QuoteLink";
+import { ScopeList, type ScopeRow } from "@/components/ScopeList";
+import { Statement } from "@/components/Statement";
 import { SwipeRow } from "@/components/SwipeRow";
+import { serviceHero } from "@/content/services";
 import { cx } from "@/lib/ui";
 import s from "./custom-homes.module.css";
 
@@ -23,13 +27,21 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
     n: "01",
     title: "Consultation",
     text: "We begin by listening. We meet on site or over your drawings, talk through what you want from the house, and look at the site: its slope, its access, its neighbours. You leave knowing what the next step is.",
-    photo: { src: "exterior-02", pos: "42% 55%" },
+    photo: {
+      src: "/images/process-consultation.jpg",
+      alt: "Two pairs of hands over a floor plan on a site workbench, one pointing with a pencil",
+      pos: "50% 50%",
+    },
   },
   {
     n: "02",
     title: "Design and quote",
     text: "Working from your plans, or with your architect or designer, we settle the scope and the specification. You receive a written quote that sets out what is included, so you can compare like with like.",
-    photo: { src: "p8", pos: "50% 45%" },
+    photo: {
+      src: "/images/process-quote.jpg",
+      alt: "House drawings, a scale rule and timber samples on a desk, a hand writing on a quote",
+      pos: "50% 50%",
+    },
   },
   {
     n: "03",
@@ -57,7 +69,7 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
   },
 ];
 
-const scope: { name: string; text: string; points: string[] }[] = [
+const scope: ScopeRow[] = [
   {
     name: "Pre-construction",
     text: "We review the drawings, confirm the scope and plan the sequence of work.",
@@ -102,8 +114,9 @@ export default function CustomHomesPage() {
   return (
     <>
       <PageHero
-        label="Custom Homes"
-        lines={["A home built once,", "built properly."]}
+        variant="split"
+        {...serviceHero(SERVICE)}
+        lines={["A home built once,", <em key="a">built properly.</em>]}
         lead={
           <p>
             We build new homes from your plans, carrying the work from the first set-out line
@@ -111,7 +124,6 @@ export default function CustomHomesPage() {
           </p>
         }
         image={{ src: "p2", pos: "50% 34%" }}
-        service={SERVICE}
       />
 
       {/* ---------- The service ---------- */}
@@ -119,26 +131,23 @@ export default function CustomHomesPage() {
         <div className="mx">
           <div className="hr" />
         </div>
-        <div className={cx("g12", s.intro)}>
-          <div className={cx("lb", s.introLabel)}>The service</div>
-          <div className={s.introText}>
-            <h2 className="se h3" data-rv>
-              <Lines d={["A custom home is hundreds of", "decisions made in the right order."]} />
-            </h2>
-            <p className="bl" data-fd>
-              We work from approved drawings, alongside your architect or designer, and take
-              responsibility for the build from the ground up. Carpentry is our own trade, so the
-              frame and the finish are done by the same hands.
-            </p>
-            <p className="b" data-fd>
-              You deal with one team throughout, and you know what stage the work has reached and
-              what comes next.
-            </p>
-            <div data-fd>
-              <QuoteLink service={SERVICE}>Request a quote</QuoteLink>
-            </div>
+        <Statement
+          label="The service"
+          title={["A custom home is hundreds of", "decisions made in the right order."]}
+        >
+          <p className="bl" data-fd>
+            We work from approved drawings, alongside your architect or designer, and take
+            responsibility for the build from the ground up. Carpentry is our own trade, so the
+            frame and the finish are done by the same hands.
+          </p>
+          <p className="b" data-fd>
+            You deal with one team throughout, and you know what stage the work has reached and
+            what comes next.
+          </p>
+          <div data-fd>
+            <QuoteLink service={SERVICE}>Request a quote</QuoteLink>
           </div>
-        </div>
+        </Statement>
       </section>
 
       {/* ---------- Process: horizontal steps driven by vertical scroll (desktop),
@@ -157,14 +166,14 @@ export default function CustomHomesPage() {
               <span>Skip process</span>
             </a>
           </div>
-          <div className="prl">
-            <i />
-          </div>
           <SwipeRow label="Our process, six steps" className="trk" total={steps.length} list>
             {steps.map((st) => (
               <li className="stp" key={st.n} aria-label={`Step ${st.n}: ${st.title}`}>
-                <Pic {...st.photo} sizes="(min-width: 900px) 448px, 78vw" />
+                <Pic {...st.photo} sizes="(min-width: 900px) 528px, 78vw" />
                 <div className="tx">
+                  <div className="se stn" aria-hidden="true">
+                    {st.n}
+                  </div>
                   <div className="lb c-br">{st.n}</div>
                   <h3 className="se sth">{st.title}</h3>
                   <p className="b">{st.text}</p>
@@ -176,7 +185,7 @@ export default function CustomHomesPage() {
                 src="exterior-04"
                 pos="60% 45%"
                 mPos="88% 50%"
-                sizes="(min-width: 900px) 840px, 78vw"
+                sizes="(min-width: 900px) 990px, 78vw"
               />
               <div className="tx">
                 <div className="lb c-br">Complete</div>
@@ -188,36 +197,20 @@ export default function CustomHomesPage() {
               </div>
             </li>
           </SwipeRow>
+          <ProcessNav steps={steps} />
         </div>
       </section>
       <div id="after-process" />
 
       {/* ---------- Scope ---------- */}
       <section className="sec">
-        <div className={cx("g12", s.scope)}>
-          <div className={s.scopeHead}>
-            <div className="lb">Scope</div>
-            <h2 className={cx("se h2", s.scopeTitle)} data-rv>
-              <Lines d={["What is", "included"]} m={["What is included"]} />
-            </h2>
-          </div>
-          <div className={s.scopeRows}>
-            {scope.map((row) => (
-              <div className={cx("srow", s.scopeRow)} data-fd key={row.name}>
-                <div className="snm">{row.name}</div>
-                <div>
-                  <p className="b">{row.text}</p>
-                  <ul className="pts b">
-                    {row.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-            <div className="hr" />
-          </div>
-        </div>
+        <ScopeList
+          label="Scope"
+          title={["What is", "included"]}
+          mTitle={["What is included"]}
+          lead="Five stages, each set out in your written quote."
+          rows={scope}
+        />
       </section>
 
       {/* ---------- Drawings ---------- */}

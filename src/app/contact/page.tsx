@@ -44,8 +44,10 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        variant="split"
         label="Contact"
-        lines={["Tell us about", "the work."]}
+        lines={["Tell us about", <em key="a">the work.</em>]}
+        lead={<p>Call, email or request a quote. We will reply with the next step.</p>}
         cta={false}
         image={{ src: "p6", pos: "50% 74%" }}
       />

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ClosingPanel } from "@/components/Closing";
 import { FaqSection } from "@/components/FaqSection";
 import { Lines } from "@/components/Lines";
@@ -8,8 +7,11 @@ import { OtherServices } from "@/components/OtherServices";
 import { PageHero } from "@/components/PageHero";
 import { Pic, Tint, type PicProps } from "@/components/Pic";
 import { QuoteLink } from "@/components/QuoteLink";
+import { ScopeList, type ScopeRow } from "@/components/ScopeList";
+import { Statement } from "@/components/Statement";
 import { Slot } from "@/components/Slot";
 import { SwipeRow } from "@/components/SwipeRow";
+import { serviceHero } from "@/content/services";
 import { cx } from "@/lib/ui";
 import { Anatomy } from "./Anatomy";
 import { deckParts } from "./parts";
@@ -25,7 +27,7 @@ const SERVICE = "Decking";
 const materials: { name: string; photo: PicProps; facts: [string, string][] }[] = [
   {
     name: "Hardwood",
-    photo: { src: "decking-01", pos: "40% 90%", zoom: 1.5 },
+    photo: { src: "decking-01", pos: "40% 90%", zoom: 1.2 },
     facts: [
       ["Appearance", "Dense, rich grain; silvers if left unsealed"],
       ["Upkeep", "Oiling to keep its colour"],
@@ -34,7 +36,7 @@ const materials: { name: string; photo: PicProps; facts: [string, string][] }[] 
   },
   {
     name: "Treated softwood",
-    photo: { src: "exterior-05", pos: "28% 76%", zoom: 2.1 },
+    photo: { src: "deck-house", pos: "74% 100%" },
     facts: [
       ["Appearance", "Lighter, even tone; takes stain or paint"],
       ["Upkeep", "Regular sealing or staining"],
@@ -43,7 +45,7 @@ const materials: { name: string; photo: PicProps; facts: [string, string][] }[] 
   },
   {
     name: "Composite",
-    photo: { src: "exterior-02", pos: "70% 55%", zoom: 3 },
+    photo: { src: "exterior-03", pos: "40% 70%" },
     facts: [
       ["Appearance", "Uniform colour and texture"],
       ["Upkeep", "Washing only"],
@@ -52,21 +54,23 @@ const materials: { name: string; photo: PicProps; facts: [string, string][] }[] 
   },
 ];
 
-const scope: [string, ReactNode][] = [
-  [
-    "Design and set-out",
-    "Levels, falls, stairs and board direction worked out before any timber is ordered.",
-  ],
-  ["Substructure", "Footings, posts, bearers and joists."],
-  ["Boards and fixing", "Boards laid, gapped and fixed; edges and ends finished."],
-  ["Steps, balustrades and screens", "Built to match the deck."],
-  [
-    "Care and repairs",
-    <>
-      Board replacement, re-fixing and refinishing of existing decks.{" "}
-      <Link href="/services/repairs">See Repairs.</Link>
-    </>,
-  ],
+const scope: ScopeRow[] = [
+  {
+    name: "Design and set-out",
+    text: "Levels, falls, stairs and board direction worked out before any timber is ordered.",
+  },
+  { name: "Substructure", text: "Footings, posts, bearers and joists." },
+  { name: "Boards and fixing", text: "Boards laid, gapped and fixed; edges and ends finished." },
+  { name: "Steps, balustrades and screens", text: "Built to match the deck." },
+  {
+    name: "Care and repairs",
+    text: (
+      <>
+        Board replacement, re-fixing and refinishing of existing decks.{" "}
+        <Link href="/services/repairs">See Repairs.</Link>
+      </>
+    ),
+  },
 ];
 
 const questions = [
@@ -82,10 +86,10 @@ export default function DeckingPage() {
   return (
     <>
       <PageHero
-        label="Decking"
-        lines={["Timber, outdoors,", "done properly."]}
+        variant="inset"
+        {...serviceHero(SERVICE)}
+        lines={["Timber, outdoors,", <em key="a">done properly.</em>]}
         image={{ src: "p5", pos: "50% 40%" }}
-        service={SERVICE}
       />
 
       {/* ---------- The service ---------- */}
@@ -93,25 +97,22 @@ export default function DeckingPage() {
         <div className="mx">
           <div className="hr" />
         </div>
-        <div className={cx("g12", s.intro)}>
-          <div className={cx("lb", s.introLabel)}>The service</div>
-          <div className={s.introText}>
-            <h2 className="se h3" data-rv>
-              <Lines d={["A deck is a small structure", "that lives outside all year."]} />
-            </h2>
-            <p className="bl" data-fd>
-              Sun, rain and foot traffic test it every day. We build decks on a substructure sized
-              for the span and the ground, with fixings chosen for the conditions, so the surface
-              you see stays flat and tight.
-            </p>
-            <p className="b" data-fd>
-              We also build what belongs with a deck: steps, balustrades, screens and pergolas.
-            </p>
-            <div data-fd>
-              <QuoteLink service={SERVICE}>Request a quote</QuoteLink>
-            </div>
+        <Statement
+          label="The service"
+          title={["A deck is a small structure", "that lives outside all year."]}
+        >
+          <p className="bl" data-fd>
+            Sun, rain and foot traffic test it every day. We build decks on a substructure sized
+            for the span and the ground, with fixings chosen for the conditions, so the surface
+            you see stays flat and tight.
+          </p>
+          <p className="b" data-fd>
+            We also build what belongs with a deck: steps, balustrades, screens and pergolas.
+          </p>
+          <div data-fd>
+            <QuoteLink service={SERVICE}>Request a quote</QuoteLink>
           </div>
-        </div>
+        </Statement>
       </section>
 
       {/* ---------- Materials ---------- */}
@@ -186,23 +187,13 @@ export default function DeckingPage() {
 
       {/* ---------- Scope ---------- */}
       <section className="sec be">
-        <div className={cx("g12", s.scope)}>
-          <div className={s.scopeHead}>
-            <div className="lb">Scope</div>
-            <h2 className="se h2" data-rv>
-              <Lines d={["What we", "take on"]} m={["What we take on"]} />
-            </h2>
-          </div>
-          <div className={s.scopeRows}>
-            {scope.map(([name, text]) => (
-              <div className={cx("srow", s.scopeRow)} data-fd key={name}>
-                <h3 className="snm">{name}</h3>
-                <p className="b">{text}</p>
-              </div>
-            ))}
-            <div className="hr" />
-          </div>
-        </div>
+        <ScopeList
+          label="Scope"
+          title={["What we", "take on"]}
+          mTitle={["What we take on"]}
+          lead="The whole deck, from the first set-out to its care afterwards."
+          rows={scope}
+        />
       </section>
 
       <FaqSection items={questions} service={SERVICE} />
@@ -211,7 +202,7 @@ export default function DeckingPage() {
       <ClosingPanel
         label="Start a deck"
         lines={["Measure the space.", "We will draw the deck."]}
-        mLines={["Measure the", "space. We will", "draw the deck."]}
+        mLines={["Measure the space.", "We will draw", "the deck."]}
         slot="decking"
         service={SERVICE}
       />

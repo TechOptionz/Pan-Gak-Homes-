@@ -13,8 +13,9 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHero
+        variant="cover"
         label="Projects"
-        lines={["A record of work", "we have completed."]}
+        lines={["A record of work", <em key="a">we have completed.</em>]}
         lead={
           <p>
             New homes, renovations, decks, frames and interiors. Filter by service, or switch to
@@ -22,6 +23,7 @@ export default function ProjectsPage() {
           </p>
         }
         slot="hero-projects"
+        note="Residential and commercial"
       />
 
       <ProjectsBrowser projects={getProjectCards()} />

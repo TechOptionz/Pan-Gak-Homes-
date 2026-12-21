@@ -8,6 +8,7 @@ import { PageHero } from "@/components/PageHero";
 import { Pic } from "@/components/Pic";
 import { QuoteLink } from "@/components/QuoteLink";
 import { mailHref, site, telHref } from "@/config/site";
+import { serviceHero } from "@/content/services";
 import { cx } from "@/lib/ui";
 import { Triage, type TriageItem } from "./Triage";
 import s from "./repairs.module.css";
@@ -24,13 +25,13 @@ const triage: TriageItem[] = [
     title: "Doors and windows",
     signs: ["Sticking or dragging", "Gaps and draughts", "Locks that no longer line up"],
     fix: "We check the frame as well as the door. We plane, re-hang or replace, and adjust hardware so it closes cleanly.",
-    photo: { src: "exterior-01", pos: "56% 64%", zoom: 1.9 },
+    photo: { src: "oak-door", pos: "50% 45%" },
   },
   {
     title: "Floors and stairs",
     signs: ["Squeaks and movement", "Soft or damaged boards", "Loose treads or balustrades"],
     fix: "We find what has moved underneath, re-fix or replace it, and match new boards to the old.",
-    photo: { src: "exterior-05", pos: "28% 76%", zoom: 1.8 },
+    photo: { src: "oak-stair", pos: "50% 62%" },
   },
   {
     title: "Decks, pergolas and fences",
@@ -56,7 +57,7 @@ const triage: TriageItem[] = [
       "Damage found during other work",
     ],
     fix: "We remove affected timber back to sound material and rebuild. The source of the damage needs to be dealt with first.",
-    photo: { src: "exterior-02", pos: "65% 55%", zoom: 2.2 },
+    photo: { src: "exterior-02", pos: "60% 55%", zoom: 1.35 },
   },
 ];
 
@@ -113,8 +114,9 @@ export default function RepairsPage() {
   return (
     <>
       <PageHero
-        label="Repairs"
-        lines={["Small jobs, done", "with the same care", "as large ones."]}
+        variant="split"
+        {...serviceHero(SERVICE)}
+        lines={["Small jobs, done", "with the same care", <em key="a">as large ones.</em>]}
         lead={
           <>
             <p>
@@ -130,7 +132,6 @@ export default function RepairsPage() {
           </>
         }
         image={{ src: "p7", pos: "56% 50%" }}
-        service={SERVICE}
       />
 
       {/* ---------- What needs fixing? ---------- */}
@@ -145,7 +146,7 @@ export default function RepairsPage() {
       </section>
 
       <section>
-        <Pic src="p8" ratio="21/9" mRatio="3/2" pos="50% 45%" reveal sizes="100vw" />
+        <Pic src="bench-02" ratio="21/9" mRatio="3/2" pos="50% 42%" reveal sizes="100vw" />
       </section>
 
       {/* ---------- Three steps ---------- */}

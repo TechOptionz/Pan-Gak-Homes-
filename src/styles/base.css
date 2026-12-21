@@ -3,6 +3,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* No grey flash over a tapped link or button: pressed states are drawn below. */
+  -webkit-tap-highlight-color: transparent;
   scrollbar-gutter: stable;
 }
 body {
@@ -188,6 +190,16 @@ ul {
   .d-only {
     display: none !important;
   }
+  /* Narrow columns: no single word left alone on the last line of a
+     paragraph, and a heading or question that wraps by itself breaks into
+     lines of similar length. */
+  body {
+    text-wrap: pretty;
+  }
+  .se,
+  .fq button {
+    text-wrap: balance;
+  }
 }
 
 /* ---------- links, buttons ---------- */
@@ -215,31 +227,51 @@ ul {
 a.btn {
   color: var(--ivory);
 }
-.btn:hover,
-.btn:focus-visible {
+.btn:focus-visible,
+.btn:active {
   background: var(--charcoal);
 }
-.btn:hover .ar,
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--charcoal);
+  }
+}
 .btn:focus-visible .ar,
-.lk:hover .ar,
 .lk:focus-visible .ar,
-.row:hover .ar,
 .row:focus-visible .ar {
   transform: translateX(6px);
+}
+@media (hover: hover) {
+  .btn:hover .ar,
+  .lk:hover .ar,
+  .row:hover .ar {
+    transform: translateX(6px);
+  }
 }
 .btn.od {
   outline: 1px solid rgba(228, 203, 166, 0.5);
   outline-offset: -1px;
 }
-.btn.od:hover,
-.btn.od:focus-visible {
+.btn.od:focus-visible,
+.btn.od:active {
   background: var(--ivory);
 }
-a.btn.od:hover,
+@media (hover: hover) {
+  .btn.od:hover {
+    background: var(--ivory);
+  }
+}
 a.btn.od:focus-visible,
-button.btn.od:hover,
-button.btn.od:focus-visible {
+a.btn.od:active,
+button.btn.od:focus-visible,
+button.btn.od:active {
   color: var(--charcoal);
+}
+@media (hover: hover) {
+  a.btn.od:hover,
+  button.btn.od:hover {
+    color: var(--charcoal);
+  }
 }
 .btn[disabled] {
   opacity: 0.6;
@@ -273,9 +305,13 @@ button.btn.od:focus-visible {
   background: currentColor;
   transform-origin: left;
 }
-.lk:hover span::after,
 .lk:focus-visible span::after {
   animation: ul 0.5s var(--ease-io);
+}
+@media (hover: hover) {
+  .lk:hover span::after {
+    animation: ul 0.5s var(--ease-io);
+  }
 }
 @keyframes ul {
   from {
@@ -301,18 +337,30 @@ button.btn.od:focus-visible {
     background 0.3s,
     color 0.3s;
 }
-.rb:hover,
-.rb:focus-visible {
+.rb:focus-visible,
+.rb:active {
   background: var(--walnut);
   color: var(--ivory);
+}
+@media (hover: hover) {
+  .rb:hover {
+    background: var(--walnut);
+    color: var(--ivory);
+  }
 }
 .dk .rb {
   border-color: rgba(228, 203, 166, 0.5);
 }
-.dk .rb:hover,
-.dk .rb:focus-visible {
+.dk .rb:focus-visible,
+.dk .rb:active {
   background: var(--ivory);
   color: var(--charcoal);
+}
+@media (hover: hover) {
+  .dk .rb:hover {
+    background: var(--ivory);
+    color: var(--charcoal);
+  }
 }
 .chips {
   display: flex;
@@ -334,8 +382,10 @@ button.btn.od:focus-visible {
     color 0.2s,
     border-color 0.2s;
 }
-.chip:hover {
-  border-color: var(--walnut);
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--walnut);
+  }
 }
 .chip[aria-pressed="true"] {
   background: var(--walnut);
@@ -470,9 +520,13 @@ button.btn.od:focus-visible {
   display: block;
   text-decoration: none;
 }
-.tile:hover .imz,
 .tile:focus-visible .imz {
   transform: scale(1.03);
+}
+@media (hover: hover) {
+  .tile:hover .imz {
+    transform: scale(1.03);
+  }
 }
 
 /* ---------- reveals ---------- */

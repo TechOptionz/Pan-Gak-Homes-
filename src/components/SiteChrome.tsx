@@ -204,14 +204,15 @@ export function SiteChrome() {
       >
         <header className="hbar">
           <Link className="hlogo" href="/" aria-label="PAN GAK HOME, homepage" onClick={closeMenu}>
-            {/* The same full lockup as the footer, in walnut for the ivory bar. Declared
-                near its displayed size so a small file is requested; CSS sets the height. */}
+            {/* The footer's lockup rearranged for the bar: monogram at the left, name and
+                tagline beside it, so the lettering is large enough to stay sharp at
+                header height. A vector file, served as-is. CSS sets the height. */}
             <Image
               className="hlock"
-              src="/images/logo-wa-lockup.png"
+              src="/images/logo-wa-horizontal.svg"
               alt=""
-              width={140}
-              height={68}
+              width={297}
+              height={60}
               loading="eager"
             />
           </Link>

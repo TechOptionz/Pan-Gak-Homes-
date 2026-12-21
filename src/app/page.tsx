@@ -5,25 +5,62 @@ import { Arrow } from "@/components/icons";
 import { Lines } from "@/components/Lines";
 import { Pic, Tint, type PicProps } from "@/components/Pic";
 import { Plates } from "@/components/Plates";
+import { ProcessNav } from "@/components/ProcessNav";
 import { QuoteLink } from "@/components/QuoteLink";
 import { SwipeRow } from "@/components/SwipeRow";
 import { serviceBySlug, type ServiceSlug } from "@/content/services";
-import { cx } from "@/lib/ui";
+import { cx, pad2 } from "@/lib/ui";
+import { HeroSlides, type HeroSlide } from "./HeroSlides";
 import s from "./home.module.css";
 
 /* Service tiles, in the order they are swiped on the phone. `cls` places each
-   on the staggered desktop grid. */
-const tiles: { slug: ServiceSlug; cls: string; photo: PicProps }[] = [
-  { slug: "custom-homes", cls: s.t1, photo: { src: "exterior-01", ratio: "4/5", pos: "50% 50%" } },
+   on the staggered desktop grid, and `no` is its number there, counted the way
+   the grid is read (left to right, row by row). `par` is how far it drifts
+   against its neighbours as the page scrolls (see data-par in <Motion>). */
+const tiles: { slug: ServiceSlug; cls: string; no: number; par: number; photo: PicProps }[] = [
+  {
+    slug: "custom-homes",
+    cls: s.t1,
+    no: 1,
+    par: -0.05,
+    photo: { src: "exterior-01", ratio: "4/5", pos: "50% 50%" },
+  },
   {
     slug: "home-renovations",
     cls: s.t2,
+    no: 2,
+    par: 0.04,
     photo: { src: "p3", ratio: "3/2", pos: "55% 70%", zoom: 1.35 },
   },
-  { slug: "decking", cls: s.t3, photo: { src: "p5", ratio: "3/4", pos: "40% 30%" } },
-  { slug: "framing", cls: s.t4, photo: { src: "p4", ratio: "3/4", pos: "50% 25%" } },
-  { slug: "repairs", cls: s.t5, photo: { src: "p7", ratio: "1/1", pos: "58% 56%", zoom: 1.25 } },
-  { slug: "finish-carpentry", cls: s.t6, photo: { src: "p6", ratio: "4/5", pos: "50% 30%" } },
+  { slug: "decking", cls: s.t3, no: 4, par: 0.04, photo: { src: "p5", ratio: "3/4", pos: "40% 30%" } },
+  { slug: "framing", cls: s.t4, no: 3, par: -0.03, photo: { src: "p4", ratio: "3/4", pos: "50% 25%" } },
+  {
+    slug: "repairs",
+    cls: s.t5,
+    no: 6,
+    par: 0.05,
+    photo: { src: "p7", ratio: "1/1", pos: "58% 56%", zoom: 1.25 },
+  },
+  {
+    slug: "finish-carpentry",
+    cls: s.t6,
+    no: 5,
+    par: -0.04,
+    photo: { src: "p6", ratio: "4/5", pos: "50% 30%" },
+  },
+];
+
+/* Hero photographs, in the order they are shown: the work at close range, not
+   the finished building. Each needs a wide file, because the frame is the full
+   window. `pos` is the crop focus on desktop, `mPos` on the phone, where the
+   frame is upright. None of these is used again further down this page. */
+const slides: HeroSlide[] = [
+  { src: "framing-02", pos: "50% 38%", mPos: "68% 50%" },
+  { src: "bench-02", pos: "50% 40%", mPos: "60% 50%" },
+  { src: "bench-01", pos: "50% 70%", mPos: "45% 50%" },
+  { src: "framing-01", pos: "50% 60%", mPos: "50% 50%" },
+  { src: "p9", pos: "50% 40%", mPos: "20% 50%" },
+  { src: "decking-01", pos: "40% 88%", mPos: "40% 80%" },
 ];
 
 const craft: [string, string][] = [
@@ -35,11 +72,27 @@ const craft: [string, string][] = [
 ];
 
 const plates: PicProps[] = [
-  { src: "framing-02", pos: "40% 50%" },
-  { src: "decking-01", pos: "40% 88%" },
-  { src: "bench-01", pos: "50% 50%" },
-  { src: "bench-02", pos: "80% 70%", zoom: 1.3 },
+  {
+    src: "/images/framing-stages-1.jpg",
+    alt: "Hands snapping a blue chalk line on a concrete slab beside a set of drawings",
+    pos: "50% 30%",
+  },
+  {
+    src: "/images/framing-stages-3.jpg",
+    alt: "Gloved hand holding a spirit level against a timber stud, the bubble centred",
+    pos: "50% 40%",
+  },
+  {
+    src: "/images/decking-anatomy-6.jpg",
+    alt: "Stainless steel screws set in a straight line in hardwood decking boards",
+    pos: "50% 55%",
+  },
   { src: "detail-02", pos: "50% 50%" },
+  {
+    src: "/images/closing-projects-2.jpg",
+    alt: "Oak front door with a brass pull handle, set in vertical timber cladding",
+    pos: "50% 50%",
+  },
 ];
 
 const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
@@ -47,19 +100,31 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
     n: "01",
     title: "Consultation",
     text: "We meet on site or over your drawings, listen to what you want to build, and look at what the site or the existing building will allow.",
-    photo: { src: "exterior-05", pos: "50% 45%" },
+    photo: {
+      src: "/images/process-consultation.jpg",
+      alt: "Two pairs of hands over a floor plan on a site workbench, one pointing with a pencil",
+      pos: "50% 50%",
+    },
   },
   {
     n: "02",
     title: "Design and quote",
     text: "We work from your plans, or with your architect or designer, to settle the scope. You receive a written quote that sets out what is included.",
-    photo: { src: "exterior-03", pos: "50% 40%" },
+    photo: {
+      src: "/images/process-quote.jpg",
+      alt: "House drawings, a scale rule and timber samples on a desk, a hand writing on a quote",
+      pos: "50% 50%",
+    },
   },
   {
     n: "03",
     title: "Framing",
     text: "Floors, walls and roof are set out and framed. This is the stage that decides how straight everything after it will be.",
-    photo: { src: "framing-01", pos: "45% 50%" },
+    photo: {
+      src: "/images/framing-stages-2.jpg",
+      alt: "Timber wall frame stood and braced with diagonal props on a concrete slab",
+      pos: "50% 45%",
+    },
   },
   {
     n: "04",
@@ -84,9 +149,9 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
 export default function HomePage() {
   return (
     <>
-      {/* ---------- Hero: the photograph widens to full bleed on scroll ---------- */}
-      <section className={s.hero}>
-        <div className={cx("g12", s.heroGrid)}>
+      {/* ---------- Hero: full-height photographs with the heading over them ---------- */}
+      <HeroSlides slides={slides}>
+        <div className={cx("g12", s.heroBody)}>
           <div className={s.heroL}>
             <div className="lb">Carpentry and construction</div>
             <h1 className={cx("se dl", s.heroTitle)} data-rv>
@@ -106,24 +171,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-
-        <div className={cx("stg", s.stage)}>
-          <div className="pin">
-            {/* next/image fill needs a positioned box of its own: the pin is sticky. */}
-            <div className={s.frame}>
-              <Image
-                className={s.ph}
-                src="/images/p1.jpg"
-                alt="Timber-clad gable house among trees"
-                fill
-                sizes="100vw"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      </HeroSlides>
 
       {/* ---------- About ---------- */}
       <section className="sec">
@@ -162,11 +210,11 @@ export default function HomePage() {
           </div>
           <div className={s.aboutA}>
             {/* Sized by .aboutA: 4:5 on phones, the height of the text column on desktop. */}
-            <Pic src="p9" fill pos="20% 50%" reveal />
+            <Pic src="oak-stair" fill pos="50% 55%" reveal />
           </div>
           <div className={s.aboutRule} />
           <div className={s.aboutB}>
-            <Pic src="p8" ratio="2/1" mRatio="3/2" pos="50% 30%" mPos="50% 45%" reveal />
+            <Pic src="p1" ratio="2/1" mRatio="3/2" pos="50% 50%" mPos="50% 48%" reveal />
           </div>
         </div>
       </section>
@@ -192,7 +240,12 @@ export default function HomePage() {
             {tiles.map((t) => {
               const sv = serviceBySlug(t.slug);
               return (
-                <Link className={cx("tile", s.svTile, t.cls)} href={sv.href} key={t.slug}>
+                <Link
+                  className={cx("tile", s.svTile, t.cls)}
+                  href={sv.href}
+                  key={t.slug}
+                  data-par={t.par}
+                >
                   <div className={s.svBox}>
                     <Pic
                       {...t.photo}
@@ -202,7 +255,13 @@ export default function HomePage() {
                     />
                     <Tint o={0.38} />
                   </div>
-                  <div className={cx("se h3", s.svName)}>{sv.name}</div>
+                  <div className={s.svCap}>
+                    <div className={cx("se h3", s.svName)}>{sv.name}</div>
+                    <Arrow className={s.svGo} />
+                    <div className={cx("lb", s.svNo)} aria-hidden="true">
+                      {pad2(t.no)}
+                    </div>
+                  </div>
                   <div className={cx("sm", s.svDesc)}>{sv.descriptor}</div>
                 </Link>
               );
@@ -241,7 +300,6 @@ export default function HomePage() {
           <div className={s.craftPlates}>
             <Plates
               items={plates}
-              mOrder={[2, 3, 4, 0, 1]}
               noun="detail"
               sizes="(min-width: 900px) 58vw, 100vw"
             />
@@ -286,14 +344,14 @@ export default function HomePage() {
               <span>Skip process</span>
             </a>
           </div>
-          <div className="prl">
-            <i />
-          </div>
           <ol className="trk mpl">
             {steps.map((st, i) => (
               <li className="stp" key={st.n} aria-label={`Step ${st.n}: ${st.title}`}>
-                <Pic {...st.photo} reveal sizes="(min-width: 900px) 448px, 96px" />
+                <Pic {...st.photo} reveal sizes="(min-width: 900px) 528px, 96px" />
                 <div className="tx">
+                  <div className="se stn" aria-hidden="true">
+                    {st.n}
+                  </div>
                   <div className="lb c-br">{st.n}</div>
                   <h3 className="se sth">{st.title}</h3>
                   <p className="b">{st.text}</p>
@@ -315,6 +373,7 @@ export default function HomePage() {
               <Arrow />
             </Link>
           </div>
+          <ProcessNav steps={steps} />
         </div>
       </section>
       <div id="after-process" />

@@ -76,3 +76,21 @@ export const serviceByName = (name: string): Service | undefined =>
 
 /** Chips offered in step 1 of the quote form. */
 export const quoteServiceOptions = [...services.map((s) => s.name), "Not sure yet"];
+
+/**
+ * What a service page's hero shows around its heading: the link back to
+ * Services, the service's place in the six ("03 / 06") and its descriptor.
+ * Spread into <PageHero>: <PageHero {...serviceHero("Decking")} … />
+ */
+export const serviceHero = (name: string) => {
+  const i = services.findIndex((x) => x.name === name);
+  if (i < 0) throw new Error(`Unknown service: ${name}`);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return {
+    label: name,
+    parent: { href: "/services", label: "Services" },
+    count: `${two(i + 1)} / ${two(services.length)}`,
+    note: services[i].descriptor,
+    service: name,
+  };
+};

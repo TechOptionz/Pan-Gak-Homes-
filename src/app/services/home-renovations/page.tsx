@@ -7,7 +7,9 @@ import { OtherServices } from "@/components/OtherServices";
 import { PageHero } from "@/components/PageHero";
 import { Pic, type PicProps } from "@/components/Pic";
 import { QuoteLink } from "@/components/QuoteLink";
+import { Statement } from "@/components/Statement";
 import { SwipeRow } from "@/components/SwipeRow";
+import { serviceHero } from "@/content/services";
 import { cx } from "@/lib/ui";
 import { BeforeAfter } from "./BeforeAfter";
 import s from "./home-renovations.module.css";
@@ -44,7 +46,11 @@ const rooms: {
     title: "Small rooms, exact work.",
     text: "Framing and preparation for wet areas, where falls, fixings and set-out have to be right before any other trade begins.",
     points: ["Reframing", "Substrate preparation", "Doors and trims"],
-    photo: { src: "p8", pos: "50% 45%", zoom: 1.4 },
+    photo: {
+      src: "/images/framing-stages-3.jpg",
+      alt: "Gloved hand holding a spirit level against a timber stud, the bubble centred",
+      pos: "50% 40%",
+    },
   },
   {
     kind: "wide",
@@ -96,10 +102,10 @@ export default function HomeRenovationsPage() {
   return (
     <>
       <PageHero
-        label="Home Renovations"
-        lines={["The same house,", "made new."]}
+        variant="cover"
+        {...serviceHero(SERVICE)}
+        lines={["The same house,", <em key="a">made new.</em>]}
         image={{ src: "p3", pos: "50% 55%", mPos: "35% 55%" }}
-        service={SERVICE}
       />
 
       {/* ---------- The service ---------- */}
@@ -107,26 +113,23 @@ export default function HomeRenovationsPage() {
         <div className="mx">
           <div className="hr" />
         </div>
-        <div className={cx("g12", s.intro)}>
-          <div className={cx("lb", s.introLabel)}>The service</div>
-          <div className={s.introText}>
-            <h2 className="se h3" data-rv>
-              <Lines d={["Renovating is building inside a", "building that already has opinions."]} />
-            </h2>
-            <p className="bl" data-fd>
-              Walls are rarely straight, floors are rarely level, and what is behind the lining is
-              not known until it is opened. We plan for that: we assess before we quote, and we
-              tell you what we find.
-            </p>
-            <p className="b" data-fd>
-              Then we make the new work sit with the old, matching lines, profiles and timber so
-              the join is not the first thing you notice.
-            </p>
-            <div data-fd>
-              <QuoteLink service={SERVICE}>Request a quote</QuoteLink>
-            </div>
+        <Statement
+          label="The service"
+          title={["Renovating is building inside a", "building that already has opinions."]}
+        >
+          <p className="bl" data-fd>
+            Walls are rarely straight, floors are rarely level, and what is behind the lining is
+            not known until it is opened. We plan for that: we assess before we quote, and we tell
+            you what we find.
+          </p>
+          <p className="b" data-fd>
+            Then we make the new work sit with the old, matching lines, profiles and timber so the
+            join is not the first thing you notice.
+          </p>
+          <div data-fd>
+            <QuoteLink service={SERVICE}>Request a quote</QuoteLink>
           </div>
-        </div>
+        </Statement>
       </section>
 
       {/* ---------- Before and after ---------- */}

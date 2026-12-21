@@ -20,15 +20,18 @@
   --serif: var(--font-cormorant), Georgia, serif;
   --sans: var(--font-manrope), system-ui, sans-serif;
 
-  /* type scale, phone. Sizes grow fluidly from the 390 design to the desktop minimum at 900. */
-  --fs-dl: clamp(46px, 35.3px + 2.745vw, 60px);
+  /* type scale, phone. Sizes grow fluidly from the 390 design to the desktop
+     minimum at 900. Below 390 they shrink in step with the text column (the
+     window less its two gutters), so a heading whose lines are set by hand
+     for 390 keeps the same breaks on a 360 or 320 screen. */
+  --fs-dl: min(13.143vw - 5.26px, clamp(46px, 35.3px + 2.745vw, 60px));
   --lh-dl: 1;
-  --fs-h1: clamp(36px, 31.4px + 1.176vw, 42px);
+  --fs-h1: min(10.286vw - 4.11px, clamp(36px, 31.4px + 1.176vw, 42px));
   --lh-h1: 1.08;
-  --fs-h2: clamp(30px, 26.94px + 0.784vw, 34px);
+  --fs-h2: min(8.571vw - 3.43px, clamp(30px, 26.94px + 0.784vw, 34px));
   --lh-h2: 1.12;
-  --fs-h3: clamp(24px, 22.47px + 0.392vw, 26px);
-  --fs-qt: clamp(26px, 22.94px + 0.784vw, 30px);
+  --fs-h3: min(6.857vw - 2.74px, clamp(24px, 22.47px + 0.392vw, 26px));
+  --fs-qt: min(7.429vw - 2.97px, clamp(26px, 22.94px + 0.784vw, 30px));
   --fs-bl: 18px;
   --lh-bl: 1.55;
   --fs-b: 16px;

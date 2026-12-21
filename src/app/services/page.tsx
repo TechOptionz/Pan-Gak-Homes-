@@ -113,10 +113,17 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
+        variant="inset"
         label="Services"
-        lines={["From frame to finish."]}
-        mLines={["From frame", "to finish."]}
+        lines={[
+          <>
+            From frame <em>to finish.</em>
+          </>,
+        ]}
+        mLines={["From frame", <em key="a">to finish.</em>]}
         slot="hero-services"
+        count={`${pad2(services.length)} services`}
+        note="One standard, whatever the size of the job."
       />
 
       {/* ---------- The six services ---------- */}
