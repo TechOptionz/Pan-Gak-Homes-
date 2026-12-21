@@ -7,7 +7,6 @@ import { Pic, Tint, type PicProps } from "@/components/Pic";
 import { Plates } from "@/components/Plates";
 import { QuoteLink } from "@/components/QuoteLink";
 import { SwipeRow } from "@/components/SwipeRow";
-import { TopRow } from "@/components/TopRow";
 import { serviceBySlug, type ServiceSlug } from "@/content/services";
 import { cx } from "@/lib/ui";
 import s from "./home.module.css";
@@ -15,7 +14,7 @@ import s from "./home.module.css";
 /* Service tiles, in the order they are swiped on the phone. `cls` places each
    on the staggered desktop grid. */
 const tiles: { slug: ServiceSlug; cls: string; photo: PicProps }[] = [
-  { slug: "custom-homes", cls: s.t1, photo: { src: "p2", ratio: "4/5", pos: "50% 36%" } },
+  { slug: "custom-homes", cls: s.t1, photo: { src: "exterior-01", ratio: "4/5", pos: "50% 50%" } },
   {
     slug: "home-renovations",
     cls: s.t2,
@@ -36,11 +35,11 @@ const craft: [string, string][] = [
 ];
 
 const plates: PicProps[] = [
-  { src: "p8", pos: "50% 45%", zoom: 1.5 },
-  { src: "p9", pos: "24% 40%", zoom: 1.6 },
-  { src: "p6", pos: "45% 82%" },
-  { src: "p5", pos: "50% 20%" },
-  { src: "p7", pos: "58% 54%", zoom: 1.7 },
+  { src: "framing-02", pos: "40% 50%" },
+  { src: "decking-01", pos: "40% 88%" },
+  { src: "bench-01", pos: "50% 50%" },
+  { src: "bench-02", pos: "80% 70%", zoom: 1.3 },
+  { src: "detail-02", pos: "50% 50%" },
 ];
 
 const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
@@ -48,46 +47,45 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
     n: "01",
     title: "Consultation",
     text: "We meet on site or over your drawings, listen to what you want to build, and look at what the site or the existing building will allow.",
-    photo: { src: "p1", pos: "42% 40%", zoom: 1.5 },
+    photo: { src: "exterior-05", pos: "50% 45%" },
   },
   {
     n: "02",
     title: "Design and quote",
     text: "We work from your plans, or with your architect or designer, to settle the scope. You receive a written quote that sets out what is included.",
-    photo: { src: "p7", pos: "68% 84%", zoom: 1.5 },
+    photo: { src: "exterior-03", pos: "50% 40%" },
   },
   {
     n: "03",
     title: "Framing",
     text: "Floors, walls and roof are set out and framed. This is the stage that decides how straight everything after it will be.",
-    photo: { src: "p4", pos: "50% 28%" },
+    photo: { src: "framing-01", pos: "45% 50%" },
   },
   {
     n: "04",
     title: "Lock-up",
     text: "The building is made weathertight: roof on, external cladding, windows and external doors fitted.",
-    photo: { src: "p2", pos: "50% 30%", zoom: 1.7 },
+    photo: { src: "exterior-02", pos: "42% 55%" },
   },
   {
     n: "05",
     title: "Finish carpentry",
     text: "Internal doors, stairs, trims and built-in joinery are fitted, then prepared for final finishes.",
-    photo: { src: "p6", pos: "50% 72%" },
+    photo: { src: "detail-01", pos: "50% 38%" },
   },
   {
     n: "06",
     title: "Handover",
     text: "We walk through the finished work with you, resolve anything outstanding, and hand over.",
-    photo: { src: "p3", pos: "50% 55%" },
+    photo: { src: "exterior-04", pos: "88% 50%" },
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* ---------- Hero: drawn, framed, finished ---------- */}
+      {/* ---------- Hero: the photograph widens to full bleed on scroll ---------- */}
       <section className={s.hero}>
-        <TopRow tone="light" />
         <div className={cx("g12", s.heroGrid)}>
           <div className={s.heroL}>
             <div className="lb">Carpentry and construction</div>
@@ -109,11 +107,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className={cx("stg t2", s.stage)}>
+        <div className={cx("stg", s.stage)}>
           <div className="pin">
             {/* next/image fill needs a positioned box of its own: the pin is sticky. */}
             <div className={s.frame}>
-              <Image className={s.dr} src="/images/draw.webp" alt="" fill sizes="100vw" loading="eager" />
               <Image
                 className={s.ph}
                 src="/images/p1.jpg"
@@ -124,9 +121,6 @@ export default function HomePage() {
                 fetchPriority="high"
               />
             </div>
-            <div className={s.edge} />
-            <div className={cx("lb", s.sl, s.sl1)}>01 &nbsp; Drawn</div>
-            <div className={cx("lb", s.sl, s.sl2)}>02 &nbsp; Finished</div>
           </div>
         </div>
       </section>
@@ -167,11 +161,12 @@ export default function HomePage() {
             </div>
           </div>
           <div className={s.aboutA}>
-            <Pic src="p9" ratio="4/5" pos="20% 50%" reveal />
+            {/* Sized by .aboutA: 4:5 on phones, the height of the text column on desktop. */}
+            <Pic src="p9" fill pos="20% 50%" reveal />
           </div>
           <div className={s.aboutRule} />
           <div className={s.aboutB}>
-            <Pic src="p8" ratio="3/2" pos="50% 45%" reveal sizes="(min-width: 900px) 25vw, 70vw" />
+            <Pic src="p8" ratio="2/1" mRatio="3/2" pos="50% 30%" mPos="50% 45%" reveal />
           </div>
         </div>
       </section>
@@ -221,8 +216,8 @@ export default function HomePage() {
         <div className="pin">
           <div className={s.pcWin}>
             <Image
-              src="/images/p3.jpg"
-              alt="Kitchen with timber beams and a timber island top"
+              src="/images/bench-03.jpg"
+              alt="Hand plane resting among wood shavings"
               fill
               sizes="100vw"
             />

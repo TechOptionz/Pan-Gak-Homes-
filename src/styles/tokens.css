@@ -37,10 +37,13 @@
 
   /* layout */
   --gut: 20px;
-  /* top row: logo height, space above it, and the room a page keeps for both */
-  --logo-h: 84px;
-  --top-pad: 20px;
-  --hero-top: calc(var(--top-pad) + var(--logo-h) + 36px);
+  /* header: its height, and the room a page keeps for it above the first
+     heading. --hdr-off is how far the header reaches down the screen right
+     now: its height, or nothing while it is hidden on a scroll down. Anything
+     that sticks under the top edge uses it as its offset. */
+  --hdr-h: 72px;
+  --hdr-off: var(--hdr-h);
+  --hero-top: calc(var(--hdr-h) + 32px);
   --sec: 64px;
   --col-gap: 24px;
 
@@ -50,6 +53,10 @@
 
   /* one viewport height, used by the sticky stages */
   --vh: 100vh;
+}
+
+html.hdr-up {
+  --hdr-off: 0px;
 }
 
 @supports (height: 100svh) {
@@ -75,9 +82,8 @@
     --fs-lb: 12px;
 
     --gut: 40px;
-    --logo-h: 108px;
-    --top-pad: 28px;
-    --hero-top: calc(var(--top-pad) + var(--logo-h) + 48px);
+    --hdr-h: 96px;
+    --hero-top: calc(var(--hdr-h) + 56px);
     --sec: 104px;
   }
 }

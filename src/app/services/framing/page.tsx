@@ -85,18 +85,17 @@ export default function FramingPage() {
           </h2>
         </div>
         <div className={s.wide}>
-          <Pic src="p4" ratio="21/9" mRatio="3/2" pos="50% 30%" reveal sizes="100vw" />
+          <Pic src="framing-01" ratio="21/9" mRatio="3/2" pos="50% 55%" reveal sizes="100vw" />
         </div>
         <div className={cx("g12", s.pair)}>
           <div className={cx("d-only", s.pairA)}>
-            <Pic src="p4" ratio="3/2" pos="62% 20%" zoom={2.4} reveal sizes="50vw" />
+            <Pic src="framing-02" ratio="3/2" pos="40% 50%" reveal sizes="50vw" />
           </div>
           <div className={s.pairB}>
             <Pic
-              src="p7"
+              src="bench-01"
               ratio="3/2"
-              pos="58% 54%"
-              zoom={1.2}
+              pos="50% 50%"
               reveal
               sizes="(min-width: 900px) 50vw, 70vw"
             />

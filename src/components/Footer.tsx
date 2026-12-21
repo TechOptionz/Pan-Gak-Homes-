@@ -5,14 +5,20 @@ import { services } from "@/content/services";
 import { Arrow } from "./icons";
 
 /**
- * The footer on every page: "Start a project", three link groups, and the
- * oversized wordmark that rises from a mask as the footer comes into view.
+ * The footer on every page: the full logo, "Start a project", three link
+ * groups, and the oversized wordmark that rises from a mask as the footer
+ * comes into view.
  */
 export function Footer() {
   return (
     <footer className="ft dk">
       <div className="fgrid">
         <div className="fbig">
+          {/* The lockup (monogram, name and strapline) is 1565 x 761. Declared at its
+              largest displayed size so a small file is requested; CSS sets the height. */}
+          <Link className="flogo" href="/" aria-label="PAN GAK HOME, homepage">
+            <Image src="/images/logo-iv-lockup.png" alt="PAN GAK HOME" width={214} height={104} />
+          </Link>
           <Link className="big se h1" href="/quote" data-quote="">
             <span>Start a project</span>
             <Arrow size={40} />

@@ -16,12 +16,61 @@ export const photos = {
   p7: { file: "/images/p7.jpg", alt: "Hands planing a length of timber at the bench" },
   p8: { file: "/images/p8.jpg", alt: "Dovetail joint at close range" },
   p9: { file: "/images/p9.jpg", alt: "Turned oak newel post and handrail" },
+
+  // Stock stand-ins added later. Sources and credits: stock-originals/credits.csv.
+  // A photograph may appear on several pages, but never twice on the same page.
+  "exterior-01": {
+    file: "/images/exterior-01.jpg",
+    alt: "Timber-clad gable house with a deck in evening light",
+  },
+  "exterior-02": {
+    file: "/images/exterior-02.jpg",
+    alt: "Weathered timber-clad house in long grass below a hillside",
+  },
+  "exterior-03": {
+    file: "/images/exterior-03.jpg",
+    alt: "Timber house with two levels of deck on timber posts",
+  },
+  "exterior-04": {
+    file: "/images/exterior-04.jpg",
+    alt: "Timber-clad cabin with a lit lamp beside a vineyard at dusk",
+  },
+  "exterior-05": {
+    file: "/images/exterior-05.jpg",
+    alt: "Timber gable cabin with deck steps among autumn trees",
+  },
+  "decking-01": {
+    file: "/images/decking-01.jpg",
+    alt: "Timber deck boards running beside a timber-clad wall at dusk",
+  },
+  "framing-01": { file: "/images/framing-01.jpg", alt: "Timber roof trusses against a blue sky" },
+  "framing-02": {
+    file: "/images/framing-02.jpg",
+    alt: "A hand holding a tape measure along a length of framing timber",
+  },
+  "detail-01": {
+    file: "/images/detail-01.jpg",
+    alt: "Curved timber-veneer cabinet and wall panelling beside a stone splashback",
+  },
+  "detail-02": {
+    file: "/images/detail-02.jpg",
+    alt: "Routed finger pull in a timber drawer front, at close range",
+  },
+  "bench-01": {
+    file: "/images/bench-01.jpg",
+    alt: "Hands cutting a joint with a tenon saw at the bench",
+  },
+  "bench-02": {
+    file: "/images/bench-02.jpg",
+    alt: "Hand planes and chisels hung on a workshop wall",
+  },
+  "bench-03": { file: "/images/bench-03.jpg", alt: "Hand plane resting among wood shavings" },
 } as const;
 
 export type PhotoId = keyof typeof photos;
 
 export type PicProps = {
-  /** A photograph id (p1 to p9) or a path under /public. */
+  /** A photograph id from the list above (e.g. "p1", "exterior-01") or a path under /public. */
   src: PhotoId | (string & {});
   /** Defaults to the photograph's standard description. Pass "" when decorative. */
   alt?: string;

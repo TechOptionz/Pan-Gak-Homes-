@@ -76,8 +76,9 @@
 @media (max-width: 899px) and (min-height: 600px) {
   .anaFig {
     position: sticky;
-    top: 0;
+    top: var(--hdr-off);
     z-index: 2;
+    transition: top 0.45s var(--ease-out);
   }
 }
 .anaList {
@@ -207,7 +208,8 @@
   .anaFig {
     grid-column: 1 / span 7;
     position: sticky;
-    top: 48px;
+    top: max(48px, calc(var(--hdr-off) + 16px));
+    transition: top 0.45s var(--ease-out);
     padding: 0;
   }
   .anaFrame {

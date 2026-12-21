@@ -5,8 +5,9 @@
 }
 .flt {
   position: sticky;
-  top: 0;
+  top: var(--hdr-off);
   z-index: 20;
+  transition: top 0.45s var(--ease-out);
   padding: 12px 0;
   border-top: 1px solid var(--hair);
   border-bottom: 1px solid var(--hair);

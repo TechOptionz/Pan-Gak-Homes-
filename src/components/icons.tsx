@@ -31,6 +31,7 @@ const paths = {
   next: "M0 8h14.5M10.5 4l4 4-4 4",
   plus: "M8 1.5v13M1.5 8h13",
   drag: "M5.5 4l-4 4 4 4M10.5 4l4 4-4 4",
+  down: "M3.5 6l4.5 4.5L12.5 6",
 } as const;
 
 export type IconName = keyof typeof paths;

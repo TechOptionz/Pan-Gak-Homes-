@@ -11,22 +11,8 @@ import { cx } from "@/lib/ui";
 import { Arrow, Icon } from "./icons";
 import { QuoteForm } from "./QuoteForm";
 
-/* Name shown in the bar on desktop. */
-function barName(path: string): string {
-  if (path === "/") return "Home";
-  if (path === "/about") return "About";
-  if (path === "/services") return "Services";
-  if (path === "/projects") return "Projects";
-  if (path.startsWith("/projects/")) return "Project";
-  if (path === "/contact") return "Contact";
-  if (path === "/quote") return "Quote";
-  const s = services.find((x) => x.href === path);
-  return s ? s.barName : "";
-}
-
-const primary = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
+/* Links after "Services" in the header; "Home" comes before it. */
+const after = [
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -36,9 +22,14 @@ const isCurrent = (href: string, path: string) =>
   href === "/projects" ? path === href || path.startsWith("/projects/") : path === href;
 
 /**
- * The navigation bar with its menu card, and the quote drawer. They live in
- * one component because only one may be open at a time and both make the page
- * behind them inert.
+ * The header and the quote drawer. They live in one component because only one
+ * of the phone menu and the drawer may be open at a time, and both make the
+ * page behind them inert.
+ *
+ * The header is fixed: logo at the left, then the page links (Services opens a
+ * dropdown of the six services) and "Request a quote". It slides away while
+ * the page is scrolled down and returns on the first scroll up. Under 900px
+ * the links are replaced by a menu button that opens them as a panel.
  *
  * Any link carrying `data-quote` (see <QuoteLink>) opens the drawer instead of
  * navigating, with the named service preselected. On /quote itself the form is
@@ -47,6 +38,13 @@ const isCurrent = (href: string, path: string) =>
 export function SiteChrome() {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
+  /* The Services dropdown in the header, and the Services list in the phone menu. */
+  const [svc, setSvc] = useState(false);
+  const [msv, setMsv] = useState(false);
+  /* `scrolled`: the page has left the top, so the header draws its hairline.
+     `hidden`: the page is being scrolled down, so the header is out of the way. */
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   /* `run` counts openings; `form` changes when a fresh form is wanted (after a
      request has been sent). Otherwise the drawer keeps what was typed. */
   const [quote, setQuote] = useState({ open: false, service: "", run: 0, form: 0 });
@@ -55,8 +53,13 @@ export function SiteChrome() {
   const navRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const svcRef = useRef<HTMLDivElement>(null);
+  const svcBtn = useRef<HTMLButtonElement>(null);
+  /* True while a mouse is over the Services dropdown. */
+  const hover = useRef(false);
 
   const closeMenu = useCallback(() => setMenu(false), []);
+  const closeSvc = useCallback(() => setSvc(false), []);
   const closeQuote = useCallback(() => setQuote((q) => ({ ...q, open: false })), []);
 
   useFocusTrap(navRef, menu, closeMenu);
@@ -67,6 +70,7 @@ export function SiteChrome() {
   if (path !== seenPath) {
     setSeenPath(path);
     setMenu(false);
+    setSvc(false);
     if (quote.open) setQuote((q) => ({ ...q, open: false }));
   }
 
@@ -82,6 +86,7 @@ export function SiteChrome() {
       ev.preventDefault();
       const service = el.getAttribute("data-quote") ?? "";
       setMenu(false);
+      setSvc(false);
       const fresh = wasSent.current;
       wasSent.current = false;
       setQuote((q) => ({
@@ -94,6 +99,64 @@ export function SiteChrome() {
     window.addEventListener("click", onClick, true);
     return () => window.removeEventListener("click", onClick, true);
   }, []);
+
+  /* The header leaves on a scroll down and returns on a scroll up. Near the
+     top of the page it always shows. */
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > 8);
+      if (y < 120) setHidden(false);
+      else if (Math.abs(y - last) > 6) setHidden(y > last);
+      else return;
+      last = y;
+    };
+    const first = requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(first);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  /* The Services dropdown closes on Escape (focus goes back to its button)
+     and on a press anywhere outside it. */
+  useEffect(() => {
+    if (!svc) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key !== "Escape") return;
+      setSvc(false);
+      svcBtn.current?.focus();
+    };
+    const onDown = (ev: PointerEvent) => {
+      if (!svcRef.current?.contains(ev.target as Node)) setSvc(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [svc]);
+
+  /* The phone menu holds the page still while it is open, and closes if the
+     window grows to the desktop layout, where it does not exist. */
+  useEffect(() => {
+    if (!menu) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    const mq = window.matchMedia("(min-width: 900px)");
+    const onChange = () => {
+      if (mq.matches) setMenu(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => {
+      html.style.overflow = prev;
+      mq.removeEventListener("change", onChange);
+    };
+  }, [menu]);
 
   /* The page behind an open menu or drawer is inert; behind the drawer it also
      stops scrolling, and keeps its position. */
@@ -118,7 +181,16 @@ export function SiteChrome() {
     };
   }, [quote.open, quote.run]);
 
-  const name = barName(path);
+  const hide = hidden && !menu && !svc;
+  const inServices = path.startsWith("/services");
+
+  /* Things that stick under the top edge move down by the header's height
+     while it is showing (see --hdr-off in tokens.css). */
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle("hdr-up", hide);
+    return () => html.classList.remove("hdr-up");
+  }, [hide]);
 
   return (
     <>
@@ -126,25 +198,135 @@ export function SiteChrome() {
 
       <div
         ref={navRef}
-        className={cx("nav dk", menu && "open")}
+        className={cx("hdr", scrolled && "scr", hide && "hide", menu && "open")}
         inert={quote.open}
         {...(menu ? { role: "dialog", "aria-modal": true, "aria-label": "Menu" } : {})}
       >
-        <div className="menu" id="menu">
-          <div className="lb c-cp">Menu</div>
-          <div className="mcol">
-            {primary.slice(0, 2).map((p) => (
+        <header className="hbar">
+          <Link className="hlogo" href="/" aria-label="PAN GAK HOME, homepage" onClick={closeMenu}>
+            {/* The same full lockup as the footer, in walnut for the ivory bar. Declared
+                near its displayed size so a small file is requested; CSS sets the height. */}
+            <Image
+              className="hlock"
+              src="/images/logo-wa-lockup.png"
+              alt=""
+              width={140}
+              height={68}
+              loading="eager"
+            />
+          </Link>
+
+          <nav className="hnav" aria-label="Primary">
+            <Link className="hl" href="/" aria-current={path === "/" ? "page" : undefined}>
+              <span>Home</span>
+            </Link>
+            <div
+              className="hsv"
+              ref={svcRef}
+              onPointerEnter={(ev) => {
+                if (ev.pointerType !== "mouse") return;
+                hover.current = true;
+                setSvc(true);
+              }}
+              onPointerLeave={(ev) => {
+                if (ev.pointerType !== "mouse") return;
+                hover.current = false;
+                setSvc(false);
+              }}
+              onBlur={(ev) => {
+                if (!ev.currentTarget.contains(ev.relatedTarget as Node | null)) setSvc(false);
+              }}
+            >
+              <button
+                ref={svcBtn}
+                type="button"
+                className={cx("hl", inServices && "cur")}
+                aria-expanded={svc}
+                aria-controls="svc-menu"
+                /* Under a mouse the list is already open, so a click keeps it open. */
+                onClick={() => setSvc((v) => (hover.current ? true : !v))}
+              >
+                <span>Services</span>
+                <Icon name="down" />
+              </button>
+              <div className="hdd" id="svc-menu" hidden={!svc}>
+                {services.map((s) => (
+                  <Link
+                    key={s.slug}
+                    className="hdi"
+                    href={s.href}
+                    aria-current={path === s.href ? "page" : undefined}
+                    onClick={closeSvc}
+                  >
+                    {s.name}
+                  </Link>
+                ))}
+                <Link
+                  className="hdi all"
+                  href="/services"
+                  aria-current={path === "/services" ? "page" : undefined}
+                  onClick={closeSvc}
+                >
+                  All services
+                  <Arrow size={16} />
+                </Link>
+              </div>
+            </div>
+            {after.map((p) => (
               <Link
                 key={p.href}
-                className="mp"
+                className="hl"
                 href={p.href}
                 aria-current={isCurrent(p.href, path) ? "page" : undefined}
-                onClick={closeMenu}
               >
-                {p.label}
+                <span>{p.label}</span>
               </Link>
             ))}
-            <div className="msv">
+          </nav>
+
+          <Link className="btn hq" href="/quote" data-quote="">
+            Request a quote
+            <Arrow />
+          </Link>
+
+          <button
+            type="button"
+            className="hm"
+            aria-label={menu ? "Close menu" : "Menu"}
+            aria-expanded={menu}
+            aria-controls="menu"
+            onClick={() => {
+              setMsv(inServices);
+              setMenu((m) => !m);
+            }}
+          >
+            <Icon name="menu" />
+            <Icon name="close" />
+          </button>
+        </header>
+
+        {/* The phone menu: the same links as a panel under the header. */}
+        <nav className="menu" id="menu" aria-label="Menu">
+          <div className="mcol">
+            <Link
+              className="mp"
+              href="/"
+              aria-current={path === "/" ? "page" : undefined}
+              onClick={closeMenu}
+            >
+              Home
+            </Link>
+            <button
+              type="button"
+              className={cx("mp mtg", inServices && "cur")}
+              aria-expanded={msv}
+              aria-controls="menu-svc"
+              onClick={() => setMsv((v) => !v)}
+            >
+              Services
+              <Icon name="down" />
+            </button>
+            <div className="msv" id="menu-svc" hidden={!msv}>
               {services.map((s) => (
                 <Link
                   key={s.slug}
@@ -156,8 +338,17 @@ export function SiteChrome() {
                   {s.name}
                 </Link>
               ))}
+              <Link
+                className="ms all"
+                href="/services"
+                aria-current={path === "/services" ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                All services
+                <Arrow size={16} />
+              </Link>
             </div>
-            {primary.slice(2).map((p) => (
+            {after.map((p) => (
               <Link
                 key={p.href}
                 className="mp"
@@ -173,32 +364,10 @@ export function SiteChrome() {
             <a href={telHref}>{site.phone}</a>
             <a href={mailHref}>{site.email}</a>
           </div>
-          <Link className="btn od" href="/quote" data-quote="">
+          <Link className="btn" href="/quote" data-quote="">
             Request a quote
             <Arrow />
           </Link>
-        </div>
-
-        <nav className="bar" aria-label="Primary">
-          <Link className="bl1" href="/" aria-label="PAN GAK HOME, homepage" onClick={closeMenu}>
-            <Image src="/images/logo-iv-mono.png" alt="" width={536} height={500} />
-          </Link>
-          <div className="bn lb">{name}</div>
-          <Link className="bq lb" href="/quote" data-quote="">
-            Request a quote
-            <Arrow size={16} />
-          </Link>
-          <button
-            type="button"
-            className="bm"
-            aria-label={menu ? "Close menu" : "Menu"}
-            aria-expanded={menu}
-            aria-controls="menu"
-            onClick={() => setMenu((m) => !m)}
-          >
-            <Icon name="menu" />
-            <Icon name="close" />
-          </button>
         </nav>
       </div>
 

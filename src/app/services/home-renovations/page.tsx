@@ -36,7 +36,7 @@ const rooms: {
     title: "The rooms that carry the day.",
     text: "Opening up walls, reframing openings, levelling floors and fitting the carpentry that a new kitchen and living space depend on.",
     points: ["Wall removal and beams", "Floor levelling", "Doors, trims and joinery"],
-    photo: { src: "p3", pos: "40% 35%", zoom: 1.6, mPos: "62% 92%", mZoom: 2.3 },
+    photo: { src: "detail-01", pos: "50% 52%" },
   },
   {
     kind: "small",
@@ -52,7 +52,7 @@ const rooms: {
     title: "More house, same house.",
     text: "New rooms framed and tied into the existing structure, with rooflines, floor levels and details matched to what is there.",
     points: ["Structural tie-in", "Matching rooflines", "Matching existing detail"],
-    photo: { src: "p4", pos: "50% 40%" },
+    photo: { src: "framing-01", pos: "50% 50%" },
   },
   {
     kind: "small",
@@ -60,7 +60,7 @@ const rooms: {
     title: "Everything, in the right order.",
     text: "A full renovation staged so that structure, services and finishes follow one another without rework.",
     points: ["Staged programme", "Structural repairs", "Complete finish carpentry"],
-    photo: { src: "p2", pos: "50% 40%", zoom: 1.3 },
+    photo: { src: "exterior-01", pos: "50% 45%" },
   },
 ];
 
@@ -68,17 +68,17 @@ const stages: { name: string; text: string; photo: PicProps }[] = [
   {
     name: "Protect",
     text: "Floors, furniture and the rooms you are still using are covered and sealed off before work starts.",
-    photo: { src: "p5", pos: "45% 60%" },
+    photo: { src: "framing-02", pos: "42% 50%" },
   },
   {
     name: "Build",
     text: "Work proceeds in stages, and you know which part of the house is affected and for how long.",
-    photo: { src: "p7", pos: "56% 52%", zoom: 1.3 },
+    photo: { src: "bench-01", pos: "58% 50%" },
   },
   {
     name: "Hand back",
     text: "The site is cleaned and each room is returned to you finished.",
-    photo: { src: "p6", pos: "50% 35%" },
+    photo: { src: "exterior-04", pos: "88% 50%" },
   },
 ];
 

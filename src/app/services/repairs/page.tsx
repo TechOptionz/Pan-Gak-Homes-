@@ -24,19 +24,19 @@ const triage: TriageItem[] = [
     title: "Doors and windows",
     signs: ["Sticking or dragging", "Gaps and draughts", "Locks that no longer line up"],
     fix: "We check the frame as well as the door. We plane, re-hang or replace, and adjust hardware so it closes cleanly.",
-    photo: { src: "p2", pos: "48% 62%", zoom: 2.2 },
+    photo: { src: "exterior-01", pos: "56% 64%", zoom: 1.9 },
   },
   {
     title: "Floors and stairs",
     signs: ["Squeaks and movement", "Soft or damaged boards", "Loose treads or balustrades"],
     fix: "We find what has moved underneath, re-fix or replace it, and match new boards to the old.",
-    photo: { src: "p6", pos: "45% 80%" },
+    photo: { src: "exterior-05", pos: "28% 76%", zoom: 1.8 },
   },
   {
     title: "Decks, pergolas and fences",
     signs: ["Loose or split boards", "Rusting fixings", "Posts that move"],
     fix: "We check the structure first, then replace boards, fixings or posts as needed.",
-    photo: { src: "p5", pos: "50% 30%" },
+    photo: { src: "decking-01", pos: "40% 85%" },
   },
   {
     title: "Structural timber",
@@ -46,7 +46,7 @@ const triage: TriageItem[] = [
       "Visible damage to beams or posts",
     ],
     fix: "We assess the cause and repair or replace the member, with an engineer’s input where required.",
-    photo: { src: "p4", pos: "50% 30%" },
+    photo: { src: "framing-01", pos: "50% 50%" },
   },
   {
     title: "Water and pest damage",
@@ -56,7 +56,7 @@ const triage: TriageItem[] = [
       "Damage found during other work",
     ],
     fix: "We remove affected timber back to sound material and rebuild. The source of the damage needs to be dealt with first.",
-    photo: { src: "p9", pos: "22% 45%", zoom: 1.5 },
+    photo: { src: "exterior-02", pos: "65% 55%", zoom: 2.2 },
   },
 ];
 

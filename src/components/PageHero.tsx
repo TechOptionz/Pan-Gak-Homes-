@@ -4,7 +4,6 @@ import { Lines } from "./Lines";
 import { Pic, type PicProps } from "./Pic";
 import { QuoteLink } from "./QuoteLink";
 import { Slot } from "./Slot";
-import { TopRow } from "./TopRow";
 
 type Props = {
   /** The small line above the heading: the page or service name. */
@@ -47,7 +46,6 @@ export function PageHero({
   const hasImage = Boolean(image) || Boolean(slot);
   return (
     <section className={cx("hero", !hasImage && "hero-plain")} id={id}>
-      <TopRow tone="light" />
       <div className="g12 hero-t">
         <div className={cx("hero-l", !hasSide && "wide")}>
           {label ? <div className="lb">{label}</div> : null}

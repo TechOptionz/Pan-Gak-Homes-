@@ -153,7 +153,7 @@ export default function AboutPage() {
           </div>
           <div className={s.apRule} />
           <div className={s.apA}>
-            <Pic src="p5" ratio="1/1" pos="45% 35%" reveal />
+            <Pic src="detail-02" ratio="1/1" pos="50% 50%" reveal />
           </div>
           <div className={s.apB}>
             <Pic

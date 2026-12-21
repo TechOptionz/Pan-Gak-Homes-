@@ -16,9 +16,13 @@
   margin-top: 24px;
 }
 
-/* drawing to photograph */
+/* The photograph rises into view on load, then, while the stage is pinned,
+   widens from the page margins to full bleed and settles out of a slight
+   zoom. --p is the scroll progress (see Motion); without motion it is 1 and
+   the photograph is simply shown. */
 .stage {
   --p: 1;
+  --t: 1.6;
   margin-top: 40px;
 }
 :global(.live) .stage {
@@ -33,53 +37,21 @@
 .frame {
   position: absolute;
   inset: 0;
-}
-/* The drawing was made from the photograph: both layers share one box, one
-   object-fit and one object-position so they stay in register. */
-.ph,
-.dr {
-  object-fit: cover;
-  object-position: 50% 44%;
+  overflow: hidden;
+  clip-path: inset(0 calc((1 - var(--p)) * var(--gut)));
 }
 .ph {
-  clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
+  object-fit: cover;
+  object-position: 50% 44%;
+  transform: scale(calc(1.08 - var(--p) * 0.08));
 }
-.dr {
-  display: none;
+:global(.live) .frame {
+  animation: rise 1.2s var(--ease-out) both;
 }
-:global(.live) .dr {
-  display: block;
-  animation: drawin 1.8s var(--ease-io) both;
-}
-@keyframes drawin {
+@keyframes rise {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(100% var(--gut) 0 var(--gut));
   }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--bronze);
-  top: calc((1 - var(--p)) * 100%);
-}
-.sl {
-  position: absolute;
-  left: 20px;
-  top: 16px;
-  padding: 8px 12px;
-  background: var(--ivory);
-  color: var(--charcoal);
-}
-.sl1 {
-  opacity: clamp(0, calc(1 - var(--p) * 2.5), 1);
-}
-.sl2 {
-  opacity: clamp(0, calc(var(--p) * 2.5 - 1), 1);
 }
 
 /* ---------- about ---------- */
@@ -92,11 +64,12 @@
   padding-top: 0;
 }
 .aboutA {
+  position: relative;
+  aspect-ratio: 4 / 5;
   margin-top: 28px;
 }
 .aboutB {
-  width: 70%;
-  margin: 16px 0 0 auto;
+  margin-top: 16px;
 }
 .aboutRule {
   display: none;
@@ -242,11 +215,6 @@
     aspect-ratio: auto;
     height: clamp(420px, 69vh, 620px);
   }
-  .sl {
-    left: 40px;
-    top: auto;
-    bottom: 36px;
-  }
 
   .aboutGrid {
     align-items: start;
@@ -263,9 +231,14 @@
   .aboutText :global(.b) {
     max-width: 560px;
   }
+  /* The portrait has no ratio of its own here: it stretches to the height of
+     the text and the wide photograph beside it, so both columns end level. */
   .aboutA {
     grid-column: 1 / span 5;
     grid-row: 1 / span 2;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 480px;
     margin-top: 0;
   }
   .aboutRule {
@@ -280,9 +253,7 @@
   .aboutB {
     grid-column: 7 / span 6;
     grid-row: 2;
-    justify-self: end;
-    width: 46%;
-    margin: 40px 0 0;
+    margin-top: 48px;
   }
 
   .svHead {

@@ -27,10 +27,10 @@ const details: [string, string][] = [
 
 const plates: PicProps[] = [
   { src: "p9", pos: "30% 45%" },
-  { src: "p8", pos: "50% 45%", zoom: 1.7 },
-  { src: "p6", pos: "45% 84%", zoom: 1.1 },
-  { src: "p3", pos: "30% 8%", zoom: 1.8 },
-  { src: "p5", pos: "45% 25%", zoom: 1.3 },
+  { src: "bench-01", pos: "55% 50%", zoom: 1.2 },
+  { src: "bench-03", pos: "60% 50%" },
+  { src: "bench-02", pos: "80% 70%", zoom: 1.3 },
+  { src: "decking-01", pos: "40% 88%" },
 ];
 
 /* "What we make": four tiles on a staggered grid. `cls` places each one. */
@@ -39,7 +39,7 @@ const makes: { name: string; note: string; cls: string; photo: PicProps }[] = [
     name: "Doors, frames and architraves",
     note: "Hung, fitted and trimmed",
     cls: s.m1,
-    photo: { src: "p2", ratio: "4/5", pos: "47% 64%", zoom: 2.4 },
+    photo: { src: "exterior-01", ratio: "4/5", pos: "56% 64%", zoom: 1.9 },
   },
   {
     name: "Stairs and balustrades",
@@ -51,7 +51,7 @@ const makes: { name: string; note: string; cls: string; photo: PicProps }[] = [
     name: "Built-in joinery",
     note: "Shelving, robes, window seats and wall units",
     cls: s.m3,
-    photo: { src: "p3", ratio: "1/1", pos: "62% 50%", zoom: 1.5 },
+    photo: { src: "detail-01", ratio: "1/1", pos: "50% 42%" },
   },
   {
     name: "Wall and ceiling linings",
@@ -150,7 +150,7 @@ export default function FinishCarpentryPage() {
 
       {/* ---------- Materials ---------- */}
       <section className={cx("dk wn", s.band)}>
-        <Pic src="p5" pos="50% 55%" fill reveal sizes="100vw" />
+        <Pic src="exterior-02" pos="45% 52%" zoom={2} fill reveal sizes="100vw" />
         <Tint o={0.72} />
         <div className={s.bandText}>
           <div className="lb c-cp">Materials</div>

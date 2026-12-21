@@ -85,7 +85,7 @@ const sectors: {
   },
   {
     name: "Commercial",
-    photo: { src: "p4", pos: "50% 42%" },
+    photo: { src: "framing-01", pos: "50% 50%" },
     text: "Commercial work runs to a programme, alongside other trades. We work from the drawings, coordinate with the site team and build to the specification.",
     link: "Discuss a commercial project",
   },
@@ -95,17 +95,17 @@ const stages: { name: string; text: string; photo: PicProps }[] = [
   {
     name: "Plan",
     text: "We settle the scope, the drawings and the quote before work begins.",
-    photo: { src: "p7", pos: "70% 86%", zoom: 1.6 },
+    photo: { src: "framing-02", pos: "42% 50%" },
   },
   {
     name: "Build",
     text: "We set out, frame and construct, checking as we go.",
-    photo: { src: "p4", pos: "50% 30%" },
+    photo: { src: "bench-01", pos: "58% 50%" },
   },
   {
     name: "Finish",
     text: "We fit, trim and hand over work that is complete.",
-    photo: { src: "p6", pos: "50% 30%" },
+    photo: { src: "detail-01", pos: "50% 38%" },
   },
 ];
 

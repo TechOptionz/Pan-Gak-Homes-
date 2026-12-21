@@ -23,7 +23,7 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
     n: "01",
     title: "Consultation",
     text: "We begin by listening. We meet on site or over your drawings, talk through what you want from the house, and look at the site: its slope, its access, its neighbours. You leave knowing what the next step is.",
-    photo: { src: "p1", pos: "40% 45%", zoom: 1.25 },
+    photo: { src: "exterior-02", pos: "42% 55%" },
   },
   {
     n: "02",
@@ -35,19 +35,19 @@ const steps: { n: string; title: string; text: string; photo: PicProps }[] = [
     n: "03",
     title: "Framing",
     text: "The house is set out on the ground and the frame goes up: floors, walls, roof. We check for straight, plumb and square as each part is fixed, because every later trade works from these lines.",
-    photo: { src: "p4", pos: "50% 28%" },
+    photo: { src: "framing-01", pos: "45% 50%" },
   },
   {
     n: "04",
     title: "Lock-up",
     text: "The roof goes on, the walls are clad, and windows and external doors are fitted. The building is now weathertight and secure, and work can move inside.",
-    photo: { src: "p2", pos: "72% 42%", zoom: 2 },
+    photo: { src: "exterior-03", pos: "50% 40%" },
   },
   {
     n: "05",
     title: "Finish carpentry",
     text: "Internal doors are hung, stairs built, skirtings and architraves fitted, and built-in joinery installed. This is the stage where the care taken in the frame shows.",
-    photo: { src: "p6", pos: "50% 70%" },
+    photo: { src: "detail-01", pos: "50% 38%" },
   },
   {
     n: "06",
@@ -172,7 +172,12 @@ export default function CustomHomesPage() {
               </li>
             ))}
             <li className="stp end" aria-label="Complete">
-              <Pic src="p3" pos="50% 55%" mPos="38% 55%" sizes="(min-width: 900px) 840px, 78vw" />
+              <Pic
+                src="exterior-04"
+                pos="60% 45%"
+                mPos="88% 50%"
+                sizes="(min-width: 900px) 840px, 78vw"
+              />
               <div className="tx">
                 <div className="lb c-br">Complete</div>
                 <h3 className="se h1">
@@ -219,7 +224,7 @@ export default function CustomHomesPage() {
       <section className="sec be">
         <div className={cx("g12", s.drawings)}>
           <div className={s.drawPhoto}>
-            <Pic src="p7" ratio="3/2" pos="66% 80%" zoom={1.25} reveal />
+            <Pic src="framing-02" ratio="3/2" pos="40% 50%" reveal />
           </div>
           <div className={s.drawText}>
             <div className="lb">Drawings</div>

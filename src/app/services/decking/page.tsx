@@ -25,7 +25,7 @@ const SERVICE = "Decking";
 const materials: { name: string; photo: PicProps; facts: [string, string][] }[] = [
   {
     name: "Hardwood",
-    photo: { src: "p5", pos: "30% 22%", zoom: 1.5, mPos: "74% 80%", mZoom: 2.4 },
+    photo: { src: "decking-01", pos: "40% 90%", zoom: 1.5 },
     facts: [
       ["Appearance", "Dense, rich grain; silvers if left unsealed"],
       ["Upkeep", "Oiling to keep its colour"],
@@ -34,7 +34,7 @@ const materials: { name: string; photo: PicProps; facts: [string, string][] }[] 
   },
   {
     name: "Treated softwood",
-    photo: { src: "p4", pos: "42% 33%", zoom: 2.6 },
+    photo: { src: "exterior-05", pos: "28% 76%", zoom: 2.1 },
     facts: [
       ["Appearance", "Lighter, even tone; takes stain or paint"],
       ["Upkeep", "Regular sealing or staining"],
@@ -43,7 +43,7 @@ const materials: { name: string; photo: PicProps; facts: [string, string][] }[] 
   },
   {
     name: "Composite",
-    photo: { src: "p5", pos: "60% 88%", zoom: 1.9 },
+    photo: { src: "exterior-02", pos: "70% 55%", zoom: 3 },
     facts: [
       ["Appearance", "Uniform colour and texture"],
       ["Upkeep", "Washing only"],

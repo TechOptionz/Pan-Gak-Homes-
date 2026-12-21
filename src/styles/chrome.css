@@ -1,138 +1,92 @@
-/* Site chrome: first-screen row, navigation bar and menu, scrim, quote drawer,
-   quote form, footer. */
+/* Site chrome: header and its menus, scrim, quote drawer, quote form, footer. */
 
-/* ---------- first-screen row ---------- */
-.top {
-  position: absolute;
+/* ---------- header ----------
+   Fixed to the top: logo at the left, links and "Request a quote" at the
+   right. It slides away on a scroll down (.hide) and returns on a scroll up;
+   keyboard focus inside it always brings it back. (Not :focus-within: a link
+   or button that was clicked keeps focus, and would hold the header open.) */
+.hdr {
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 5;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding: var(--top-pad) var(--gut) 0;
-}
-.top a {
-  text-decoration: none;
-}
-/* The full logo, centred. Its height and the space kept for it under the
-   row (--hero-top) are set in tokens.css. */
-.top .top-logo {
-  grid-column: 2;
-  display: block;
-}
-.top .logo {
-  display: block;
-  height: var(--logo-h);
-  width: auto;
-}
-.top .lk {
-  display: none;
-  grid-column: 3;
-  justify-self: end;
-}
-@media (min-width: 900px) {
-  .top .lk {
-    display: inline-flex;
-  }
-}
-
-/* ---------- navigation bar, menu card ---------- */
-.nav {
-  position: fixed;
-  left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
   z-index: 40;
-  width: min(350px, calc(100vw - 40px));
-  display: flex;
-  flex-direction: column;
+  background: var(--ivory);
+  color: var(--charcoal);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.45s var(--ease-out),
+    border-color 0.3s;
 }
-.bar {
-  display: flex;
-  align-items: stretch;
-  height: 56px;
-  background: var(--charcoal);
-  border: 1px solid rgba(228, 203, 166, 0.35);
-  color: var(--ivory);
+.hdr.scr,
+.hdr.open {
+  border-bottom-color: var(--hair);
 }
-.bar > * {
+.hdr.hide:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+.hbar {
   display: flex;
   align-items: center;
+  height: var(--hdr-h);
+  padding: 0 var(--gut);
+}
+.hlogo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
   text-decoration: none;
-  color: var(--ivory);
 }
-.bl1 {
-  width: 56px;
-  justify-content: center;
-  border-right: 1px solid var(--hair-dk);
-}
-.bl1 img {
+.hlock {
   display: block;
-  height: 24px;
+  height: 52px;
   width: auto;
 }
-.bn {
+.hnav,
+.hq {
   display: none;
-  flex: 1;
-  min-width: 0;
-  padding: 0 16px;
-  white-space: nowrap;
 }
-.bq {
-  flex: 1;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0 16px;
-  white-space: nowrap;
-  font-size: 12px;
-  transition: background 0.3s;
-}
-.bq .ar {
-  color: var(--champagne);
-}
-.bq:hover,
-.bq:focus-visible,
-.bm:hover,
-.bm:focus-visible {
-  background: var(--walnut);
-}
-.bm {
-  width: 56px;
+.hm {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
   background: none;
   border: 0;
-  border-left: 1px solid var(--hair-dk);
-  cursor: pointer;
   padding: 0;
-  transition: background 0.3s;
+  color: inherit;
+  cursor: pointer;
 }
-.bm .ic-close,
-.nav.open .bm .ic-menu {
+.hm .ic-close,
+.hdr.open .hm .ic-menu {
   display: none;
 }
-.nav.open .bm .ic-close {
+.hdr.open .hm .ic-close {
   display: block;
 }
+
+/* ---------- phone menu ---------- */
 .menu {
   display: none;
   flex-direction: column;
-  gap: 14px;
-  background: var(--charcoal);
-  border: 1px solid rgba(228, 203, 166, 0.35);
-  border-bottom: 0;
-  padding: 24px 20px 20px;
-  max-height: calc(var(--vh) * 0.88 - 72px);
+  gap: 16px;
+  border-top: 1px solid var(--hair);
+  padding: 12px var(--gut) 24px;
+  max-height: calc(var(--vh) - var(--hdr-h));
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.nav.open .menu {
+.hdr.open .menu {
   display: flex;
-  animation: rise 0.5s var(--ease-out);
+  animation: drop 0.45s var(--ease-out);
 }
-@keyframes rise {
+@keyframes drop {
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(0 0 100% 0);
   }
   to {
     clip-path: inset(0 0 0 0);
@@ -146,8 +100,9 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 46px;
+  min-height: 52px;
   font: 500 28px/1.2 var(--serif);
+  color: var(--walnut);
   text-decoration: none;
   transition: transform 0.3s;
 }
@@ -157,38 +112,62 @@
 .ms:focus-visible {
   transform: translateX(6px);
 }
-.mp[aria-current]::before {
+.mp[aria-current]::before,
+.mtg.cur::before {
   content: "";
   width: 8px;
   height: 8px;
   background: var(--bronze);
   flex: none;
 }
+/* "Services" opens the list of services under it. */
+.mtg {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.mtg .ic {
+  margin-left: auto;
+  transition: transform 0.3s var(--ease-io);
+}
+.mtg[aria-expanded="true"] .ic {
+  transform: rotate(180deg);
+}
 .msv {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 24px;
   padding: 4px 0;
-  margin: 8px 0;
-  border-top: 1px solid var(--hair-dk);
-  border-bottom: 1px solid var(--hair-dk);
+  margin: 4px 0 8px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
 }
 .ms {
   display: flex;
   align-items: center;
+  gap: 12px;
   min-height: 44px;
   font-size: 15px;
   text-decoration: none;
   transition: transform 0.3s;
 }
 .ms[aria-current] {
-  color: var(--champagne);
+  color: var(--walnut);
+  font-weight: 600;
+}
+.ms.all {
+  grid-column: 1 / -1;
+  font-weight: 600;
+  color: var(--walnut);
 }
 .mct {
   display: flex;
   flex-wrap: wrap;
   gap: 0 24px;
-  border-top: 1px solid var(--hair-dk);
+  border-top: 1px solid var(--hair);
   padding-top: 8px;
 }
 .mct a {
@@ -197,9 +176,6 @@
   min-height: 44px;
   font-size: 14px;
   text-underline-offset: 4px;
-}
-.menu .btn {
-  width: 100%;
 }
 .scrim {
   position: fixed;
@@ -219,36 +195,142 @@
     opacity: 1;
   }
 }
+
+/* ---------- header links, Services dropdown (desktop) ---------- */
 @media (min-width: 900px) {
-  .nav {
-    bottom: 24px;
-    min-width: 420px;
-    width: max-content;
+  .hm,
+  .hdr .menu {
+    display: none;
   }
-  .bn {
+  .hlock {
+    height: 68px;
+  }
+  .hnav {
+    display: flex;
+    align-self: stretch;
+    gap: clamp(20px, 2.6vw, 40px);
+  }
+  .hl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: 600 14px/1 var(--sans);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .hl span {
+    position: relative;
+    padding: 8px 0;
+  }
+  .hl span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-io);
+  }
+  .hl:hover,
+  .hl[aria-current],
+  .hl[aria-expanded="true"],
+  .hl.cur {
+    color: var(--walnut);
+  }
+  .hl:hover span::after,
+  .hl:focus-visible span::after,
+  .hl[aria-current] span::after,
+  .hl[aria-expanded="true"] span::after,
+  .hl.cur span::after {
+    transform: scaleX(1);
+  }
+  .hl .ic {
+    transition: transform 0.3s var(--ease-io);
+  }
+  .hl[aria-expanded="true"] .ic {
+    transform: rotate(180deg);
+  }
+  /* As tall as the header, so the pointer can travel from "Services" to the
+     list without leaving it. */
+  .hsv {
+    position: relative;
     display: flex;
   }
-  .bq {
-    flex: none;
-    justify-content: flex-start;
-    border-left: 1px solid var(--hair-dk);
-    font-size: 12px;
+  .hdd {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    min-width: 264px;
+    padding: 8px 0 0;
+    background: var(--ivory);
+    border: 1px solid var(--hair);
+    box-shadow: 0 20px 40px rgba(48, 40, 34, 0.1);
+    animation: ddin 0.3s var(--ease-out);
   }
-  .menu {
-    gap: 20px;
-    padding: 32px;
-    max-height: calc(var(--vh) - 120px);
+  @keyframes ddin {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
   }
-  .mp {
-    font-size: 32px;
-    min-height: 48px;
+  .hdi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 44px;
+    padding: 0 24px;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    outline-offset: -2px;
+    transition:
+      background 0.2s,
+      color 0.2s;
   }
-  .ms {
-    font-size: 17px;
+  .hdi:hover,
+  .hdi:focus-visible {
+    background: var(--beige);
+    color: var(--walnut);
   }
-  .mct {
-    flex-wrap: nowrap;
-    gap: 32px;
+  .hdi[aria-current] {
+    color: var(--walnut);
+    font-weight: 600;
+  }
+  .hdi.all {
+    min-height: 52px;
+    margin-top: 8px;
+    border-top: 1px solid var(--hair);
+    color: var(--walnut);
+    font: 600 14px/1 var(--sans);
+    letter-spacing: 0.04em;
+  }
+  .hdi.all:hover .ar,
+  .hdi.all:focus-visible .ar {
+    transform: translateX(6px);
+  }
+  .hq {
+    display: inline-flex;
+    height: 44px;
+    padding: 0 22px;
+    margin-left: clamp(20px, 2.6vw, 40px);
+  }
+}
+/* Without scripts the dropdown still opens, on hover or keyboard focus. */
+@media (min-width: 900px) {
+  html:not(.js) .hsv:hover .hdd,
+  html:not(.js) .hsv:focus-within .hdd {
+    display: block !important;
   }
 }
 
@@ -571,7 +653,7 @@
 /* ---------- footer ---------- */
 .ft {
   background: var(--charcoal);
-  padding: 64px 0 108px;
+  padding: 64px 0 40px;
 }
 .fgrid {
   display: grid;
@@ -582,6 +664,16 @@
 .fbig,
 .fct {
   grid-column: 1 / -1;
+}
+.flogo {
+  display: block;
+  width: fit-content;
+  margin-bottom: 40px;
+}
+.flogo img {
+  display: block;
+  height: 88px;
+  width: auto;
 }
 .ft .big {
   display: inline-flex;
@@ -684,7 +776,7 @@
 }
 @media (min-width: 900px) {
   .ft {
-    padding: 104px 0 116px;
+    padding: 104px 0 48px;
   }
   .fgrid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -692,6 +784,12 @@
   }
   .fbig {
     grid-column: 1 / span 6;
+  }
+  .flogo {
+    margin-bottom: 56px;
+  }
+  .flogo img {
+    height: 104px;
   }
   .fsv {
     grid-column: 7 / span 2;

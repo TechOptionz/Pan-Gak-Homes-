@@ -14,8 +14,6 @@ export type ServiceSlug =
 export type Service = {
   slug: ServiceSlug;
   name: string;
-  /** Short name shown in the navigation bar. */
-  barName: string;
   descriptor: string;
   href: string;
   /** Photograph used when this service is shown in the other-services block. */
@@ -26,7 +24,6 @@ export const services: Service[] = [
   {
     slug: "custom-homes",
     name: "Custom Homes",
-    barName: "Custom Homes",
     descriptor: "New homes built from the drawings up",
     href: "/services/custom-homes",
     photo: { src: "p2", pos: "50% 38%" },
@@ -34,7 +31,6 @@ export const services: Service[] = [
   {
     slug: "home-renovations",
     name: "Home Renovations",
-    barName: "Renovations",
     descriptor: "Existing homes reworked, extended and renewed",
     href: "/services/home-renovations",
     photo: { src: "p3", pos: "50% 60%" },
@@ -42,7 +38,6 @@ export const services: Service[] = [
   {
     slug: "decking",
     name: "Decking",
-    barName: "Decking",
     descriptor: "Timber and composite decks, built on sound structure",
     href: "/services/decking",
     photo: { src: "p5", pos: "40% 35%" },
@@ -50,7 +45,6 @@ export const services: Service[] = [
   {
     slug: "framing",
     name: "Framing",
-    barName: "Framing",
     descriptor: "Wall, floor and roof frames, straight and square",
     href: "/services/framing",
     photo: { src: "p4", pos: "50% 30%" },
@@ -58,7 +52,6 @@ export const services: Service[] = [
   {
     slug: "repairs",
     name: "Repairs",
-    barName: "Repairs",
     descriptor: "Careful fixes to doors, floors, decks and timber",
     href: "/services/repairs",
     photo: { src: "p7", pos: "55% 55%" },
@@ -66,7 +59,6 @@ export const services: Service[] = [
   {
     slug: "finish-carpentry",
     name: "Finish Carpentry",
-    barName: "Finish Carpentry",
     descriptor: "Doors, stairs, joinery and the details that are seen",
     href: "/services/finish-carpentry",
     photo: { src: "p6", pos: "50% 70%" },
