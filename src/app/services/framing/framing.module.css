@@ -1,0 +1,193 @@
+/* Framing: page-specific layout. Shared classes are global (src/styles). */
+
+/* ---------- scope ---------- */
+.scope {
+  margin: 16px 0 0;
+}
+.scopeRow {
+  padding-block: 16px;
+}
+.scopeRow dt {
+  font-weight: 600;
+}
+.scopeRow dd {
+  margin: 2px 0 0;
+}
+
+/* ---------- photographs ---------- */
+.photos {
+  padding-bottom: 64px;
+}
+.wide {
+  margin-top: 28px;
+}
+.pair {
+  margin-top: 12px;
+}
+.pairB {
+  width: 70%;
+  margin-left: auto;
+}
+
+/* ---------- trade ---------- */
+.trade {
+  padding-top: 20px;
+}
+.tradeLabel {
+  margin-bottom: 20px;
+}
+.tradeText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.from {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.from li {
+  border-top: 1px solid var(--hair);
+  padding: 12px 0;
+}
+.tradeCta {
+  margin-top: 24px;
+}
+
+/* ---------- three stages, one photograph each ---------- */
+.stagesRule {
+  margin-top: 20px;
+}
+.stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stage {
+  padding-top: 24px;
+}
+.stage + .stage {
+  margin-top: 16px;
+}
+/* Phone: the frames step in from alternate sides. */
+.stage:nth-child(2) > :global(.im) {
+  width: 82%;
+  margin-left: auto;
+}
+.stage:nth-child(3) > :global(.im) {
+  width: 82%;
+}
+.stageText {
+  padding-top: 16px;
+}
+.stageText h3 {
+  margin-top: 8px;
+}
+.stageText p {
+  margin-top: 6px;
+}
+
+@media (min-width: 900px) {
+  .scopeHead {
+    padding-bottom: 12px;
+  }
+  .scopeHead > :first-child {
+    grid-column: 1 / span 5;
+  }
+  .scopeHead > :last-child {
+    grid-column: 6 / span 7;
+  }
+  .scope {
+    margin-top: 0;
+  }
+  .scopeRow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-block: 20px;
+  }
+  .scopeRow dt {
+    grid-column: 1 / span 5;
+  }
+  .scopeRow dd {
+    grid-column: 6 / span 7;
+    margin-top: 0;
+  }
+
+  .photos {
+    padding-bottom: 104px;
+  }
+  .photosTitle {
+    grid-column: 1 / span 9;
+  }
+  .wide {
+    margin-top: 56px;
+  }
+  .pair {
+    margin-top: 24px;
+  }
+  .pairA {
+    grid-column: 1 / span 6;
+  }
+  .pairB {
+    grid-column: 7 / span 6;
+    width: auto;
+    margin-left: 0;
+  }
+
+  .trade {
+    padding-top: 24px;
+  }
+  .tradeLabel {
+    grid-column: 1 / span 4;
+    margin-bottom: 0;
+  }
+  .tradeText {
+    grid-column: 6 / span 6;
+    gap: 24px;
+  }
+  .tradeText :global(.bl) {
+    max-width: 640px;
+  }
+  .from,
+  .from + :global(.hr) {
+    max-width: 560px;
+  }
+
+  /* three columns, each a step lower than the last */
+  .stagesRule {
+    margin-top: 24px;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+  .stage {
+    padding-top: 28px;
+  }
+  .stage + .stage {
+    margin-top: 0;
+  }
+  .stage:nth-child(2) {
+    padding-top: 92px;
+  }
+  .stage:nth-child(3) {
+    padding-top: 156px;
+  }
+  .stage:nth-child(n) > :global(.im) {
+    width: auto;
+    margin-left: 0;
+  }
+  .stageText {
+    padding-top: 20px;
+  }
+  .stageText h3 {
+    margin-top: 12px;
+  }
+  .stageText p {
+    margin-top: 8px;
+    max-width: 360px;
+  }
+}

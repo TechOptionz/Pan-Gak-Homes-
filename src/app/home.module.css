@@ -1,0 +1,422 @@
+/* Home: page-specific layout. Shared classes (type, grid, buttons, stages,
+   process) are global; see src/styles. */
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  padding-top: var(--hero-top);
+}
+.heroTitle {
+  margin-top: 12px;
+}
+.lead {
+  margin-top: 20px;
+}
+.cta {
+  margin-top: 24px;
+}
+
+/* drawing to photograph */
+.stage {
+  --p: 1;
+  margin-top: 40px;
+}
+:global(.live) .stage {
+  --p: 0;
+}
+.stage :global(.pin) {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.frame {
+  position: absolute;
+  inset: 0;
+}
+/* The drawing was made from the photograph: both layers share one box, one
+   object-fit and one object-position so they stay in register. */
+.ph,
+.dr {
+  object-fit: cover;
+  object-position: 50% 44%;
+}
+.ph {
+  clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
+}
+.dr {
+  display: none;
+}
+:global(.live) .dr {
+  display: block;
+  animation: drawin 1.8s var(--ease-io) both;
+}
+@keyframes drawin {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--bronze);
+  top: calc((1 - var(--p)) * 100%);
+}
+.sl {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  padding: 8px 12px;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+.sl1 {
+  opacity: clamp(0, calc(1 - var(--p) * 2.5), 1);
+}
+.sl2 {
+  opacity: clamp(0, calc(var(--p) * 2.5 - 1), 1);
+}
+
+/* ---------- about ---------- */
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.aboutText > :global(.lb) {
+  padding-top: 0;
+}
+.aboutA {
+  margin-top: 28px;
+}
+.aboutB {
+  width: 70%;
+  margin: 16px 0 0 auto;
+}
+.aboutRule {
+  display: none;
+}
+
+/* ---------- services ---------- */
+.svTitle {
+  margin-top: 12px;
+}
+.svAll {
+  margin-top: 4px;
+}
+.svRow {
+  margin-top: 24px;
+}
+.svTile {
+  display: grid;
+  align-content: start;
+}
+.svBox {
+  position: relative;
+  grid-area: 1 / 1;
+}
+.svTile .svName {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 1;
+  padding: 0 16px 14px;
+  color: var(--ivory);
+  font-weight: 500;
+}
+.svDesc {
+  margin-top: 10px;
+}
+
+/* ---------- precision / craft ---------- */
+.pc {
+  --p: 0;
+  --iy: 24%;
+  --ix: 20%;
+}
+:global(.live) .pc {
+  --iy: 30%;
+}
+.pc :global(.pin) {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.pcWin {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--p)) * var(--iy)) calc((1 - var(--p)) * var(--ix)));
+}
+.pcWin img {
+  object-fit: cover;
+  object-position: 50% 62%;
+  transform: scale(calc(1.25 - var(--p) * 0.25));
+}
+.pcHead {
+  margin: 0;
+}
+.wd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 68px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.w1 {
+  top: calc(var(--iy) - 84px);
+  transform: translateY(calc(var(--p) * var(--vh) * -0.6));
+  font-style: italic;
+}
+.w2 {
+  bottom: calc(var(--iy) - 84px);
+  transform: translateY(calc(var(--p) * var(--vh) * 0.6));
+}
+.ca {
+  display: none;
+}
+
+/* ---------- craftsmanship ---------- */
+.craft {
+  padding-top: 16px;
+}
+.craftGrid {
+  padding-top: 20px;
+}
+.craftPlates {
+  margin-top: 20px;
+}
+.craftText {
+  margin-top: 28px;
+}
+.craftList {
+  margin-top: 24px;
+}
+.craftRow {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 16px;
+  border-top: 1px solid var(--hair);
+  padding: 13px 0;
+}
+.craftRow > :first-child {
+  font-weight: 600;
+}
+.craftLink {
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .heroGrid {
+    align-items: end;
+  }
+  .heroL {
+    grid-column: 1 / span 8;
+  }
+  .heroTitle {
+    margin-top: 16px;
+    white-space: nowrap;
+  }
+  .heroR {
+    grid-column: 9 / span 4;
+    padding-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .lead,
+  .cta {
+    margin-top: 0;
+  }
+  .stage {
+    margin-top: 56px;
+  }
+  .stage :global(.pin) {
+    aspect-ratio: auto;
+    height: clamp(420px, 69vh, 620px);
+  }
+  .sl {
+    left: 40px;
+    top: auto;
+    bottom: 36px;
+  }
+
+  .aboutGrid {
+    align-items: start;
+    grid-template-rows: auto auto;
+  }
+  .aboutText {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+    gap: 24px;
+  }
+  .aboutText :global(.bl) {
+    max-width: 620px;
+  }
+  .aboutText :global(.b) {
+    max-width: 560px;
+  }
+  .aboutA {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+  .aboutRule {
+    display: block;
+    grid-column: 6 / span 1;
+    grid-row: 1 / span 2;
+    justify-self: center;
+    align-self: stretch;
+    width: 1px;
+    background: var(--hair);
+  }
+  .aboutB {
+    grid-column: 7 / span 6;
+    grid-row: 2;
+    justify-self: end;
+    width: 46%;
+    margin: 40px 0 0;
+  }
+
+  .svHead {
+    align-items: end;
+  }
+  .svHeadL {
+    grid-column: 1 / span 8;
+  }
+  .svTitle {
+    margin-top: 16px;
+  }
+  .svAll {
+    grid-column: 10 / span 3;
+    justify-self: end;
+    margin-top: 0;
+  }
+  .svRow {
+    margin-top: 72px;
+  }
+  .svGrid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 64px;
+    align-items: start;
+    padding-inline: var(--gut);
+  }
+  .svTile {
+    display: block;
+  }
+  .svTile .svName {
+    padding: 0;
+    margin-top: 16px;
+    color: var(--walnut);
+  }
+  .svTile :global(.tn) {
+    display: none;
+  }
+  .svDesc {
+    margin-top: 4px;
+  }
+  .t1 {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+  .t2 {
+    grid-column: 5 / span 5;
+    grid-row: 1;
+    margin-top: 96px;
+  }
+  .t3 {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+    margin-top: 72px;
+  }
+  .t4 {
+    grid-column: 10 / span 3;
+    grid-row: 1;
+  }
+  .t5 {
+    grid-column: 9 / span 4;
+    grid-row: 2;
+    margin-top: 120px;
+  }
+  .t6 {
+    grid-column: 4 / span 4;
+    grid-row: 2;
+  }
+
+  .pc {
+    --iy: 21%;
+    --ix: 39%;
+  }
+  .pc :global(.pin) {
+    height: clamp(420px, 67vh, 600px);
+  }
+  .wd {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    font-size: clamp(90px, 11.2vw, 190px);
+    line-height: normal;
+  }
+  .w1 {
+    right: calc(61% + 3vw);
+    transform: translate(calc(var(--p) * -70vw), -54%);
+  }
+  .w2 {
+    left: calc(61% + 3vw);
+    transform: translate(calc(var(--p) * 70vw), -54%);
+  }
+  .ca {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    opacity: clamp(0, calc(1 - var(--p) * 5), 1);
+  }
+  .ca1 {
+    top: calc(var(--iy) - 44px);
+  }
+  .ca2 {
+    bottom: calc(var(--iy) - 44px);
+  }
+
+  .craft {
+    padding-top: var(--sec);
+  }
+  .craftGrid {
+    padding-top: 24px;
+    align-items: start;
+    row-gap: 28px;
+  }
+  .craftLabel {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+  .craftText {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .craftList,
+  .craftLink {
+    margin-top: 0;
+  }
+  .craftPlates {
+    grid-column: 6 / span 7;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+}

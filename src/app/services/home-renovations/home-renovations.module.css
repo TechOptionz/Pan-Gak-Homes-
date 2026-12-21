@@ -1,0 +1,282 @@
+/* Home Renovations: page-specific layout. The hero, FAQ, other services, the
+   swipe row and the closing panel are global (src/styles/blocks.css). */
+
+.title {
+  margin-top: 12px;
+}
+
+/* ---------- the service ---------- */
+.intro {
+  padding-top: 20px;
+}
+.introText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* ---------- before and after ---------- */
+.baGrid {
+  margin-top: 24px;
+  padding-inline: 0;
+}
+.ba {
+  --x: 50%;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bf {
+  position: absolute;
+  inset: 0;
+}
+/* Stand-in treatment for the "before" picture until a real one is supplied. */
+.bf img {
+  filter: grayscale(1) sepia(0.28) contrast(0.8) brightness(0.9);
+}
+.af {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--x));
+}
+.hd {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 1px;
+  background: var(--ivory);
+}
+.kn {
+  position: absolute;
+  top: 50%;
+  left: var(--x);
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--charcoal);
+  color: var(--ivory);
+  border: 1px solid var(--champagne);
+  border-radius: 0;
+  padding: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+/* drawn inside the handle so the ring is visible over any photograph */
+.kn:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: -5px;
+}
+.tg {
+  position: absolute;
+  top: 20px;
+  padding: 8px 12px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  pointer-events: none;
+}
+.tgL {
+  left: 20px;
+}
+.tgR {
+  right: 20px;
+}
+.glide .af,
+.glide .hd,
+.glide .kn {
+  transition:
+    clip-path 0.6s var(--ease-io),
+    left 0.6s var(--ease-io);
+}
+.baFoot {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+  margin-top: 16px;
+  padding-inline: var(--gut);
+}
+.baChips {
+  display: flex;
+  gap: 8px;
+}
+.baChips :global(.chip) {
+  flex: 1;
+}
+
+/* ---------- what we renovate ---------- */
+.rooms {
+  margin-top: 28px;
+}
+.room {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* on the phone the label, heading, text and list are one evenly spaced column */
+.roomHead,
+.roomBody {
+  display: contents;
+}
+.room :global(.pts) {
+  margin-top: 0;
+}
+.wide .roomPhoto {
+  margin-bottom: 10px;
+}
+.small .roomPhoto {
+  order: 1;
+  align-self: flex-end;
+  width: 46%;
+  margin-top: 6px;
+}
+
+/* ---------- protect, build, hand back ---------- */
+.stagesRule {
+  margin-top: 16px;
+}
+.stages {
+  margin-top: 24px;
+}
+.stage {
+  align-self: flex-start;
+}
+.stage :global(.lb) {
+  margin-top: 16px;
+}
+.stage p {
+  margin-top: 6px;
+}
+
+@media (min-width: 900px) {
+  .title {
+    margin-top: 16px;
+  }
+
+  .intro {
+    padding-top: 24px;
+  }
+  .introLabel {
+    grid-column: 1 / span 4;
+  }
+  .introText {
+    grid-column: 6 / span 6;
+    gap: 24px;
+    margin-top: 0;
+  }
+  .introText :global(.bl) {
+    max-width: 640px;
+  }
+  .introText :global(.b) {
+    max-width: 560px;
+  }
+
+  .baHead {
+    grid-column: 2 / span 7;
+  }
+  .baGrid {
+    margin-top: 40px;
+    padding-inline: var(--gut);
+  }
+  .baCol {
+    grid-column: 2 / span 10;
+  }
+  .ba {
+    aspect-ratio: 3 / 2;
+  }
+  .baFoot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 0;
+  }
+  .baChips :global(.chip) {
+    flex: none;
+  }
+
+  .roomsHead {
+    grid-column: 1 / span 8;
+  }
+  .rooms {
+    margin-top: 48px;
+  }
+  .room {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+  }
+  .roomHead,
+  .roomBody {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* wide photograph, then label, heading, text and list in one column */
+  .wide {
+    padding-block: 28px;
+    row-gap: 16px;
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .wide .roomPhoto {
+    grid-column: 1 / span 5;
+    grid-row: 1 / -1;
+    margin-bottom: 0;
+  }
+  .wide .roomHead {
+    grid-column: 7 / span 6;
+    grid-row: 2;
+    gap: 16px;
+  }
+  .wide .roomBody {
+    grid-column: 7 / span 6;
+    grid-row: 3;
+    gap: 16px;
+  }
+  .wide .roomBody p {
+    max-width: 560px;
+  }
+
+  /* label and heading, text and list, small square photograph */
+  .small {
+    padding-block: 24px;
+  }
+  .small .roomHead {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    gap: 12px;
+  }
+  .small .roomBody {
+    grid-column: 5 / span 5;
+    grid-row: 1;
+  }
+  .small .roomPhoto {
+    grid-column: 11 / span 2;
+    grid-row: 1;
+    order: 0;
+    align-self: auto;
+    width: auto;
+    margin-top: 0;
+  }
+
+  .stagesRule {
+    margin-top: 24px;
+  }
+  .stages {
+    margin-top: 0;
+  }
+  .stage :global(.lb) {
+    margin-top: 20px;
+  }
+  .stage p {
+    margin-top: 8px;
+    max-width: 360px;
+  }
+}

@@ -1,0 +1,157 @@
+.back {
+  padding-top: 16px;
+  padding-bottom: 48px;
+}
+
+.block {
+  padding-bottom: 64px;
+}
+.details {
+  padding-top: 20px;
+}
+.detBody h2 {
+  margin-top: 12px;
+}
+.rows {
+  margin-top: 28px;
+}
+.row {
+  padding-block: 14px;
+}
+.row > :last-child {
+  margin-top: 6px;
+}
+.row a {
+  text-underline-offset: 4px;
+}
+
+/* ---------- gallery ---------- */
+.gallery > * + * {
+  margin-top: 40px;
+}
+.centre {
+  width: 80%;
+  margin-inline: auto;
+}
+.pair {
+  padding-inline: var(--gut);
+}
+.pairB {
+  width: 60%;
+  margin: 16px 0 0 auto;
+}
+
+/* ---------- next project ---------- */
+.next {
+  display: block;
+  text-decoration: none;
+}
+.nextRule {
+  margin-top: 16px;
+}
+.nextBox {
+  position: relative;
+  margin-top: 16px;
+}
+.nextBox :global(.tn),
+.nextOv {
+  display: none;
+}
+.nextCap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .back {
+    padding-top: 24px;
+    padding-bottom: 88px;
+  }
+
+  .block {
+    padding-bottom: 104px;
+  }
+  .details {
+    padding-top: 24px;
+    align-items: start;
+  }
+  .detLabel {
+    grid-column: 1 / span 4;
+  }
+  .detBody {
+    grid-column: 6 / span 7;
+  }
+  .detBody h2 {
+    margin-top: 0;
+  }
+  .rows {
+    margin-top: 48px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-block: 16px;
+  }
+  .row > :first-child {
+    grid-column: 1 / span 3;
+    padding-top: 5px;
+  }
+  .row > :last-child {
+    grid-column: 4 / span 4;
+    margin-top: 0;
+  }
+
+  .gallery > * + * {
+    margin-top: 96px;
+  }
+  .centre {
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-inline: var(--gut);
+  }
+  .centre > * {
+    grid-column: 4 / span 6;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+  }
+  .pairA {
+    grid-column: 1 / span 8;
+  }
+  .pairB {
+    grid-column: 10 / span 3;
+    width: auto;
+    margin: 0;
+  }
+
+  .nextRule {
+    margin-top: 24px;
+  }
+  .nextBox {
+    margin-top: 24px;
+  }
+  .nextBox :global(.tn) {
+    display: block;
+  }
+  .nextOv {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 24px;
+  }
+  .nextCap {
+    display: none;
+  }
+}

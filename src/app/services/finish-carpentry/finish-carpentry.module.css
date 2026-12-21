@@ -1,0 +1,147 @@
+/* Finish Carpentry: page-specific layout. */
+
+/* ---------- the service ---------- */
+.statement {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-inline: var(--gut);
+}
+
+/* ---------- details ---------- */
+.details {
+  display: block;
+  padding-top: 20px;
+}
+.terms {
+  margin-top: 36px;
+}
+.termList {
+  margin-top: 16px;
+}
+.term {
+  border-top: 1px solid var(--hair);
+  padding: 14px 0;
+}
+.term > :first-child {
+  font-weight: 600;
+}
+.term > :last-child {
+  margin-top: 2px;
+}
+
+/* ---------- what we make ---------- */
+.makeTitle {
+  margin-top: 12px;
+}
+.makes {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  margin-top: 28px;
+  padding-inline: var(--gut);
+}
+.makeName {
+  margin-top: 14px;
+}
+.makeNote {
+  margin-top: 4px;
+}
+.m2 {
+  width: 80%;
+  margin-left: auto;
+}
+.m4 {
+  width: 80%;
+  margin-right: auto;
+}
+
+/* ---------- materials band ---------- */
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  padding: 72px 24px;
+  overflow: hidden;
+}
+.bandText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .statement {
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+    padding: 16px 40px;
+  }
+
+  .details {
+    display: grid;
+    padding-top: 24px;
+    align-items: start;
+  }
+  .terms {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .termList {
+    margin-top: 28px;
+  }
+  .plates {
+    grid-column: 5 / span 8;
+    grid-row: 1;
+  }
+
+  .makeTitle {
+    margin-top: 16px;
+  }
+  .makes {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 56px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .makeName {
+    margin-top: 16px;
+  }
+  .m1 {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+  .m2 {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+    width: auto;
+    margin: 104px 0 0;
+  }
+  .m3 {
+    grid-column: 2 / span 4;
+    grid-row: 2;
+    margin-top: 64px;
+  }
+  .m4 {
+    grid-column: 8 / span 4;
+    grid-row: 2;
+    width: auto;
+    margin: 0;
+  }
+
+  .band {
+    min-height: clamp(440px, 43.06vw, 720px);
+    padding: 96px 40px;
+  }
+  .bandText {
+    gap: 28px;
+  }
+}

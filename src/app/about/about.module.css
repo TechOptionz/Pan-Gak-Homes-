@@ -1,0 +1,155 @@
+/* ---------- statements ---------- */
+.statement {
+  padding: 44px 0 52px;
+}
+.say {
+  margin-top: 14px;
+}
+.say a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- approach ---------- */
+.apText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.apRule {
+  display: none;
+}
+.apA {
+  margin-top: 28px;
+}
+.apB {
+  width: 70%;
+  margin: 16px 0 0 auto;
+}
+
+.tools {
+  padding-bottom: 64px;
+}
+.toolsCap {
+  margin-top: 12px;
+}
+
+/* ---------- values: stacked panels on the phone ---------- */
+.values :global(.lay) {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  visibility: visible;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.valueText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 0 32px;
+}
+.valueNav {
+  display: none;
+}
+.gap {
+  height: 56px;
+}
+
+@media (min-width: 900px) {
+  .statement {
+    padding: 64px 0 80px;
+  }
+  .num {
+    grid-column: 1 / span 2;
+    padding-top: 14px;
+  }
+  .say {
+    grid-column: 3 / span 9;
+    margin-top: 0;
+  }
+  .say a {
+    text-underline-offset: 8px;
+  }
+
+  .approach {
+    align-items: start;
+    grid-template-rows: auto 1fr;
+  }
+  .apText {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+    gap: 24px;
+  }
+  .apRule {
+    display: block;
+    grid-column: 6 / span 1;
+    grid-row: 1 / span 2;
+    justify-self: center;
+    align-self: stretch;
+    width: 1px;
+    background: var(--hair);
+  }
+  .apA {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+  .apB {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+    width: 76%;
+    margin: 56px 0 0;
+  }
+
+  .tools {
+    padding-bottom: 104px;
+  }
+  .toolsCap {
+    margin-top: 16px;
+  }
+  .toolsCap > p {
+    grid-column: 9 / span 4;
+  }
+
+  /* one panel at a time */
+  .values {
+    position: relative;
+    height: clamp(480px, 41.7vw, 720px);
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .values :global(.lay) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    aspect-ratio: auto;
+  }
+  .values :global(.lay.on) {
+    opacity: 1;
+    visibility: visible;
+  }
+  .valueText {
+    gap: 28px;
+    padding: 0 20%;
+  }
+  .valueNav {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 40px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gap {
+    height: 104px;
+  }
+}

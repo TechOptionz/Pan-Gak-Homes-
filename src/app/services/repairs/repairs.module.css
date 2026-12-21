@@ -1,0 +1,174 @@
+/* Repairs: page-specific layout. */
+
+/* ---------- triage: one row open at a time ---------- */
+.triageTitle {
+  margin-top: 12px;
+}
+.triage {
+  display: block;
+  margin-top: 24px;
+}
+.rows {
+  border-bottom: 1px solid var(--hair);
+}
+.row {
+  border-top: 1px solid var(--hair);
+}
+.rowHead {
+  margin: 0;
+}
+.tgl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.tgl :global(.ic) {
+  flex: none;
+  color: var(--walnut);
+  transition: transform 0.4s var(--ease-io);
+}
+.tgl[aria-expanded="true"] :global(.ic) {
+  transform: rotate(45deg);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 0 24px;
+}
+.fix {
+  margin-top: 8px;
+}
+.ask {
+  margin-top: 4px;
+}
+
+/* ---------- three steps ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.step {
+  border-top: 1px solid var(--hair);
+  padding: 20px 0;
+}
+.step .stepNum {
+  color: var(--bronze-deep);
+  font-variant-numeric: lining-nums;
+}
+.stepTitle {
+  margin-top: 12px;
+}
+.stepText {
+  margin-top: 6px;
+}
+
+/* ---------- contact rows ---------- */
+.contactValue {
+  margin-top: 8px;
+}
+.contactAction {
+  margin-top: 4px;
+}
+.contactAction :global(.btn) {
+  margin-top: 10px;
+}
+
+@media (min-width: 900px) {
+  .triageTitle {
+    margin-top: 16px;
+  }
+  .triage {
+    display: grid;
+    margin-top: 40px;
+    align-items: start;
+  }
+  .rows {
+    grid-column: 1 / span 7;
+  }
+  .tgl {
+    min-height: 80px;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0 0 28px;
+  }
+  .fix {
+    margin-top: 12px;
+  }
+  .ask {
+    margin-top: 8px;
+  }
+  .side {
+    grid-column: 9 / span 4;
+    align-self: stretch;
+  }
+  /* The photograph stays in view while the list beside it is read. */
+  .stk {
+    position: sticky;
+    top: 48px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .step {
+    border-top: 0;
+    padding: 8px 24px 8px 0;
+  }
+  .step + .step {
+    border-left: 1px solid var(--hair);
+    padding-left: 24px;
+  }
+  /* old-style figures at this size, as designed */
+  .step .stepNum {
+    font-variant-numeric: normal;
+  }
+  .stepTitle {
+    margin-top: 20px;
+  }
+  .stepText {
+    margin-top: 8px;
+    max-width: 380px;
+  }
+  .stepsEnd {
+    display: none;
+  }
+
+  .contactRow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+    padding-block: 22px;
+  }
+  .contactRow > :global(.lb) {
+    grid-column: 1 / span 4;
+  }
+  .contactValue {
+    grid-column: 6 / span 4;
+    margin-top: 0;
+  }
+  .contactAction {
+    grid-column: 10 / span 3;
+    justify-self: end;
+    margin-top: 0;
+  }
+  .contactAction :global(.btn) {
+    margin-top: 0;
+  }
+}

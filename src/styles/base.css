@@ -1,0 +1,605 @@
+/* Base: reset, type scale, grid, links and buttons, photographs, reveals.
+   Class names follow the handoff stylesheet so pages can be compared with it. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--sans);
+}
+.pg {
+  position: relative;
+  overflow-x: clip;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--walnut);
+  outline-offset: 3px;
+}
+.dk :focus-visible {
+  outline-color: var(--champagne);
+}
+p,
+ul {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- type ---------- */
+.se {
+  font-family: var(--serif);
+  margin: 0;
+  color: var(--walnut);
+  font-weight: 400;
+}
+.dl {
+  font-size: var(--fs-dl);
+  line-height: var(--lh-dl);
+  letter-spacing: -0.015em;
+}
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: -0.01em;
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.005em;
+}
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  font-weight: 500;
+}
+.qt {
+  font-size: var(--fs-qt);
+  line-height: 1.25;
+  font-weight: 500;
+  font-style: italic;
+}
+.dk .se {
+  color: var(--ivory);
+  font-weight: 500;
+}
+.bl {
+  font-size: var(--fs-bl);
+  line-height: var(--lh-bl);
+}
+.b {
+  font-size: var(--fs-b);
+  line-height: var(--lh-b);
+}
+.sm {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lb {
+  font: 600 var(--fs-lb) / 1.3 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.nt {
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  text-transform: none;
+}
+.c-wa {
+  color: var(--walnut);
+}
+.c-iv {
+  color: var(--ivory);
+}
+.c-cp {
+  color: var(--champagne);
+}
+.c-bd {
+  color: var(--bronze-deep);
+}
+.c-br {
+  color: var(--bronze);
+}
+/* a serif element that must keep a set colour inside a dark section */
+.dk .se.c-cp {
+  color: var(--champagne);
+}
+
+/* ---------- layout ---------- */
+.mx,
+.g12 {
+  padding-inline: var(--gut);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+}
+.sec {
+  position: relative;
+  padding: var(--sec) 0;
+}
+.sec.flush {
+  padding-top: 0;
+}
+.be {
+  background: var(--beige);
+}
+.dk {
+  color: var(--ivory);
+}
+.bg-ch {
+  background: var(--charcoal);
+}
+.wn {
+  background: var(--walnut);
+}
+.hr {
+  height: 1px;
+  background: var(--hair);
+}
+.dk .hr {
+  background: var(--hair-dk);
+}
+.tn {
+  position: absolute;
+  inset: 0;
+  background: var(--walnut);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .g12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+  /* A grid child placed with the --gc variable: style={col(1, 8)} */
+  .gc {
+    grid-column: var(--gc);
+  }
+  .m-only {
+    display: none !important;
+  }
+}
+@media (max-width: 899px) {
+  .d-only {
+    display: none !important;
+  }
+}
+
+/* ---------- links, buttons ---------- */
+.ar {
+  flex: none;
+  transition: transform 0.3s var(--ease-io);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 52px;
+  padding: 0 28px;
+  background: var(--walnut);
+  color: var(--ivory);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+a.btn {
+  color: var(--ivory);
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--charcoal);
+}
+.btn:hover .ar,
+.btn:focus-visible .ar,
+.lk:hover .ar,
+.lk:focus-visible .ar,
+.row:hover .ar,
+.row:focus-visible .ar {
+  transform: translateX(6px);
+}
+.btn.od {
+  outline: 1px solid rgba(228, 203, 166, 0.5);
+  outline-offset: -1px;
+}
+.btn.od:hover,
+.btn.od:focus-visible {
+  background: var(--ivory);
+}
+a.btn.od:hover,
+a.btn.od:focus-visible,
+button.btn.od:hover,
+button.btn.od:focus-visible {
+  color: var(--charcoal);
+}
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.lk {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.lk span {
+  position: relative;
+  padding: 6px 0;
+}
+.lk span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+.lk:hover span::after,
+.lk:focus-visible span::after {
+  animation: ul 0.5s var(--ease-io);
+}
+@keyframes ul {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.rb {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid rgba(194, 154, 107, 0.6);
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.rb:hover,
+.rb:focus-visible {
+  background: var(--walnut);
+  color: var(--ivory);
+}
+.dk .rb {
+  border-color: rgba(228, 203, 166, 0.5);
+}
+.dk .rb:hover,
+.dk .rb:focus-visible {
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  height: 44px;
+  padding: 0 16px;
+  background: var(--beige);
+  color: var(--charcoal);
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.chip:hover {
+  border-color: var(--walnut);
+}
+.chip[aria-pressed="true"] {
+  background: var(--walnut);
+  color: var(--ivory);
+  border-color: var(--walnut);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(194, 154, 107, 0.6);
+  border-radius: 2px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.acts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+@media (max-width: 899px) {
+  .btn {
+    width: 100%;
+  }
+}
+@media (min-width: 900px) {
+  .acts {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+/* ---------- photographs ----------
+   <Pic> sets --ar (ratio), --op (object-position) and --z (zoom), each with an
+   optional phone override (--arm, --opm, --zm). */
+.im {
+  position: relative;
+  overflow: hidden;
+  background: var(--beige);
+  clip-path: inset(0);
+  aspect-ratio: var(--arm, var(--ar, auto));
+}
+.im.fill {
+  position: absolute;
+  inset: 0;
+}
+.imz {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--ease-out);
+}
+.im img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--opm, var(--op, 50% 50%));
+  transform: scale(var(--zm, var(--z, 1)));
+  transform-origin: var(--opm, var(--op, 50% 50%));
+}
+@media (min-width: 900px) {
+  .im {
+    aspect-ratio: var(--ar, auto);
+  }
+  .im img {
+    object-position: var(--op, 50% 50%);
+    transform: scale(var(--z, 1));
+    transform-origin: var(--op, 50% 50%);
+  }
+}
+.live .im[data-im].in .imz {
+  transition:
+    clip-path 0.9s var(--ease-out),
+    transform 1.4s var(--ease-out);
+}
+.live .im[data-im]:not(.in) {
+  background: transparent;
+}
+.live .im[data-im]:not(.in) .imz {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.08);
+}
+.live .im[data-im]:not(.in) + .tn {
+  opacity: 0 !important;
+}
+.live .im[data-im].in + .tn {
+  transition: opacity 0.9s ease;
+}
+/* A slot with no photograph yet (see <Slot> and src/content/images.ts). */
+.im.ph {
+  background: var(--beige);
+  box-shadow: none;
+}
+.be .im.ph,
+.cp .im.ph {
+  background: var(--ivory);
+}
+.be .cp .im.ph {
+  background: var(--beige);
+}
+.dk .im.ph {
+  background: rgba(250, 248, 244, 0.06);
+}
+.phx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--hair);
+  color: var(--bronze-deep);
+  text-align: center;
+}
+.dk .phx {
+  border-color: var(--hair-dk);
+  color: var(--champagne);
+}
+.phn {
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+.tile {
+  display: block;
+  text-decoration: none;
+}
+.tile:hover .imz,
+.tile:focus-visible .imz {
+  transform: scale(1.03);
+}
+
+/* ---------- reveals ---------- */
+.ln {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em;
+  margin: 0 -0.08em -0.16em;
+}
+.ln > span {
+  display: block;
+}
+/* <Lines> renders a desktop set and a phone set when the breaks differ */
+.lnd,
+.lnm {
+  display: contents;
+}
+@media (max-width: 899px) {
+  .lnd {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  .lnm {
+    display: none;
+  }
+}
+.live [data-rv]:not(.in) .ln > span {
+  transform: translateY(112%);
+}
+.live [data-rv].in .ln > span {
+  transition: transform 0.9s var(--ease-out);
+}
+.live [data-rv].in .ln:nth-child(2) > span {
+  transition-delay: 80ms;
+}
+.live [data-rv].in .ln:nth-child(3) > span {
+  transition-delay: 160ms;
+}
+.live [data-rv].in .ln:nth-child(4) > span {
+  transition-delay: 240ms;
+}
+.live [data-rv].in .ln:nth-child(5) > span {
+  transition-delay: 320ms;
+}
+.live [data-rv].in .ln:nth-child(n + 6) > span {
+  transition-delay: 400ms;
+}
+.live [data-fd]:not(.in) {
+  opacity: 0;
+}
+.live [data-fd].in {
+  transition: opacity 0.6s ease;
+}
+.live [data-fd].in:nth-child(2) {
+  transition-delay: 60ms;
+}
+.live [data-fd].in:nth-child(3) {
+  transition-delay: 120ms;
+}
+.live [data-fd].in:nth-child(4) {
+  transition-delay: 180ms;
+}
+.live [data-fd].in:nth-child(5) {
+  transition-delay: 240ms;
+}
+.live [data-fd].in:nth-child(6) {
+  transition-delay: 300ms;
+}
+.live [data-fd].in:nth-child(7) {
+  transition-delay: 360ms;
+}
+
+/* ---------- layers (carousels, switchers) ---------- */
+.lay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s 0.5s;
+}
+.lay.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+.pan {
+  display: none;
+}
+.pan.on {
+  display: block;
+}
+
+/* ---------- sticky stages ----------
+   A stage is a tall section holding a sticky box one viewport high. Progress
+   (--p, 0 to 1) is written by <Motion> from the section's place in the
+   document. Without motion a stage is an ordinary block. */
+.t2 {
+  --t: 2;
+}
+.t25 {
+  --t: 2.5;
+}
+.t3 {
+  --t: 3;
+}
+.t35 {
+  --t: 3.5;
+}
+.live .stg {
+  height: calc(var(--vh) * var(--t, 2));
+}
+.live .stg > .pin {
+  position: sticky;
+  top: 0;
+  height: var(--vh);
+  overflow: hidden;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

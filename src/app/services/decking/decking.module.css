@@ -1,0 +1,260 @@
+/* Decking: page-specific layout. Shared classes are global (src/styles). */
+
+/* ---------- the service ---------- */
+.intro {
+  padding-top: 20px;
+}
+.introLabel {
+  margin-bottom: 20px;
+}
+.introText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- materials ---------- */
+.matHead h2 {
+  margin-top: 12px;
+}
+.matWrap {
+  margin-top: 24px;
+}
+.mat {
+  align-self: flex-start;
+}
+.matBox {
+  position: relative;
+}
+.matName {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  margin: 0;
+}
+.facts {
+  margin: 12px 0 0;
+}
+.fact {
+  border-top: 1px solid var(--hair);
+  padding: 10px 0;
+}
+.fact dd {
+  margin: 4px 0 0;
+}
+.matAsk {
+  margin-top: 4px;
+}
+
+/* ---------- how it is built ---------- */
+.anaHead h2 {
+  margin-top: 12px;
+}
+.ana {
+  margin-top: 12px;
+}
+.anaFrame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--beige);
+}
+.anaTag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 8px 12px;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+/* Phone: the photograph stays under the top edge while the six parts are read. */
+.anaFig {
+  padding: 12px 0 16px;
+  background: var(--ivory);
+}
+@media (max-width: 899px) and (min-height: 600px) {
+  .anaFig {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+}
+.anaList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hair);
+}
+.ali {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 8px;
+  width: 100%;
+  padding: 14px 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--hair);
+  border-radius: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.ali:hover,
+.ali:focus-visible,
+.ali.on {
+  background: rgba(91, 58, 41, 0.05);
+}
+.aliNum {
+  padding-top: 6px;
+}
+.aliName {
+  display: block;
+  font: 600 18px/1.4 var(--sans);
+}
+.aliText {
+  display: block;
+  margin-top: 2px;
+}
+
+/* ---------- scope ---------- */
+.scopeHead h2 {
+  margin-top: 12px;
+}
+.scopeRows {
+  margin-top: 28px;
+}
+.scopeRow :global(.snm) {
+  margin: 0;
+}
+.scopeRow p {
+  margin-top: 6px;
+}
+.scopeRow a {
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .intro {
+    padding-top: 24px;
+  }
+  .introLabel {
+    grid-column: 1 / span 4;
+    margin-bottom: 0;
+  }
+  .introText {
+    grid-column: 6 / span 6;
+    gap: 24px;
+  }
+  .introText :global(.bl) {
+    max-width: 640px;
+  }
+  .introText :global(.b) {
+    max-width: 560px;
+  }
+
+  .matHead {
+    grid-column: 2 / span 8;
+  }
+  .matHead h2 {
+    margin-top: 16px;
+  }
+  .matWrap {
+    margin-top: 48px;
+    padding-inline: var(--gut);
+  }
+  /* columns 2 to 11 of the twelve-column grid */
+  .matGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-inline: calc((100% - 264px) / 12 + 24px);
+  }
+  .matName {
+    left: 20px;
+    bottom: 16px;
+  }
+  .facts {
+    margin-top: 16px;
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    column-gap: 12px;
+  }
+  .fact dt {
+    padding-top: 3px;
+  }
+  .fact dd {
+    margin-top: 0;
+  }
+  .matAsk {
+    margin-top: 8px;
+  }
+
+  .anaHead {
+    grid-column: 1 / span 8;
+  }
+  .anaHead h2 {
+    margin-top: 16px;
+  }
+  .ana {
+    margin-top: 48px;
+    align-items: start;
+  }
+  .anaFig {
+    grid-column: 1 / span 7;
+    position: sticky;
+    top: 48px;
+    padding: 0;
+  }
+  .anaFrame {
+    aspect-ratio: 4 / 3;
+  }
+  .anaTag {
+    left: 20px;
+    bottom: 20px;
+  }
+  .anaList {
+    grid-column: 9 / span 4;
+    margin-top: 0;
+  }
+  .ali {
+    grid-template-columns: 40px 1fr;
+    padding: 18px 0;
+  }
+  .aliName {
+    font-size: 20px;
+  }
+  .aliText {
+    margin-top: 4px;
+  }
+
+  .scope {
+    align-items: start;
+  }
+  .scopeHead {
+    grid-column: 1 / span 4;
+  }
+  .scopeHead h2 {
+    margin-top: 16px;
+  }
+  .scopeRows {
+    grid-column: 5 / span 8;
+    margin-top: 0;
+  }
+  .scopeRow {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .scopeRow :global(.snm) {
+    grid-column: 1 / span 3;
+  }
+  .scopeRow p {
+    grid-column: 4 / span 5;
+    margin-top: 0;
+  }
+}

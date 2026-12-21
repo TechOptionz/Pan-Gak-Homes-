@@ -1,0 +1,9 @@
+.form {
+  padding-bottom: 72px;
+}
+
+@media (min-width: 900px) {
+  .form {
+    padding-bottom: 120px;
+  }
+}

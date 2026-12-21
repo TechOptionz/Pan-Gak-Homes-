@@ -1,0 +1,765 @@
+/* Shared content blocks: FAQ, other services, closing panel and photograph,
+   ruled rows, swipe rows, plates, the process stage. */
+
+/* ---------- FAQ ---------- */
+.fqh {
+  margin-top: 12px;
+}
+.fql {
+  margin-top: 28px;
+}
+.fq {
+  border-top: 1px solid var(--hair);
+}
+.fq h3 {
+  margin: 0;
+}
+.fq button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: 500 17px/1.4 var(--sans);
+  color: var(--charcoal);
+  cursor: pointer;
+}
+.fq .ic {
+  flex: none;
+  color: var(--walnut);
+  transition: transform 0.4s var(--ease-io);
+}
+.fq button:hover .ic {
+  transform: rotate(90deg);
+}
+.fq button[aria-expanded="true"] .ic {
+  transform: rotate(45deg);
+}
+.fa {
+  display: none;
+  padding: 0 0 20px;
+}
+.fq.open .fa {
+  display: block;
+}
+.fa .fan {
+  max-width: 60ch;
+  margin-bottom: 8px;
+}
+.fqe {
+  padding-top: 18px;
+}
+.fqe a {
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+@media (min-width: 900px) {
+  .fqh {
+    margin-top: 16px;
+  }
+  .fqt {
+    grid-column: 1 / span 5;
+  }
+  .fql {
+    grid-column: 6 / span 7;
+    margin-top: 0;
+  }
+  .fq button {
+    font-size: 20px;
+    min-height: 72px;
+    gap: 24px;
+  }
+  .fqe {
+    padding-top: 20px;
+  }
+}
+
+/* ---------- other services ----------
+   Phone: five ruled links on walnut. Desktop: photograph with names; hover and
+   focus swap the photograph and the descriptor. */
+.os {
+  position: relative;
+  background: var(--walnut);
+  padding: 56px 0 40px;
+}
+.osbg,
+.osds {
+  display: none;
+}
+.osl {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--hair-dk);
+}
+.osn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hair-dk);
+  text-decoration: none;
+}
+.osn .nm {
+  display: block;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+.osn .sm {
+  display: block;
+  margin-top: 4px;
+  color: var(--champagne);
+}
+.osn .ar {
+  color: var(--champagne);
+}
+.osgap {
+  height: 56px;
+}
+@media (min-width: 900px) {
+  .os {
+    height: 560px;
+    overflow: hidden;
+    padding: 0;
+  }
+  .osbg {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .osg {
+    position: relative;
+    height: 100%;
+    align-items: center;
+  }
+  .osc {
+    grid-column: 1 / span 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .osc > .lb {
+    margin-bottom: 24px;
+  }
+  .osl {
+    margin-top: 0;
+    border-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .osn {
+    display: flex;
+    min-height: 62px;
+    padding: 0;
+    border-top: 0;
+    transition:
+      color 0.3s,
+      transform 0.3s;
+  }
+  .dk a.osn {
+    color: var(--champagne);
+  }
+  .dk a.osn .se {
+    color: inherit;
+  }
+  .dk a.osn.on {
+    color: var(--ivory);
+    transform: translateX(12px);
+  }
+  .osn .nm {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: -0.005em;
+  }
+  /* the descriptor stays in the link for assistive technology */
+  .osn .sm {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .osn .ar {
+    display: none;
+  }
+  .osds {
+    display: block;
+    grid-column: 8 / span 5;
+    position: relative;
+    height: 96px;
+  }
+  .osd {
+    max-width: 440px;
+  }
+  .osgap {
+    height: 104px;
+  }
+}
+
+/* ---------- closing panel ----------
+   Heading and actions beside a staggered pair of photographs. */
+.cp {
+  position: relative;
+  margin: 0 var(--gut);
+  padding: 28px 24px 32px;
+  background: var(--beige);
+  border: 1px solid var(--hair);
+}
+.be .cp {
+  background: var(--ivory);
+}
+.cp.wn {
+  background: var(--walnut);
+  border-color: var(--walnut);
+}
+.cpt {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cpi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-top: 32px;
+}
+.cpi > :last-child {
+  margin-top: 28px;
+}
+@media (min-width: 900px) {
+  .cp {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+    padding: 56px;
+  }
+  .cpt {
+    grid-column: 1 / span 5;
+    gap: 28px;
+  }
+  .cpi {
+    grid-column: 7 / span 6;
+    gap: 24px;
+    margin-top: 0;
+  }
+  .cpi > :last-child {
+    margin-top: 64px;
+  }
+}
+
+/* ---------- page hero ----------
+   The one hero used on every page: label, display heading, lead and button,
+   then a wide photograph. */
+.hero {
+  position: relative;
+  padding-top: var(--hero-top);
+}
+.hero-h {
+  margin-top: 12px;
+}
+.hero-lead {
+  margin-top: 20px;
+}
+.hero-lead > * + * {
+  margin-top: 12px;
+}
+.hero-cta {
+  margin-top: 24px;
+}
+.hero-im {
+  position: relative;
+  margin-top: 40px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--beige);
+}
+.hero-plain {
+  padding-bottom: 48px;
+}
+@media (min-width: 900px) {
+  .hero-t {
+    align-items: end;
+  }
+  .hero-l {
+    grid-column: 1 / span 8;
+  }
+  .hero-l.wide {
+    grid-column: 1 / span 11;
+  }
+  .hero-h {
+    margin-top: 16px;
+  }
+  .hero-r {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 12px;
+  }
+  .hero-lead,
+  .hero-cta {
+    margin-top: 0;
+  }
+  .hero-im {
+    margin-top: 56px;
+    aspect-ratio: auto;
+    height: clamp(420px, 69vh, 620px);
+  }
+  .hero-plain {
+    padding-bottom: 72px;
+  }
+}
+
+/* ---------- closing photograph ---------- */
+.cph {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  background: var(--walnut);
+}
+.cpx {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 0 var(--gut);
+}
+.cpx > div {
+  align-self: stretch;
+}
+.cpx .cpa {
+  margin-top: 12px;
+}
+@media (min-width: 900px) {
+  .cph {
+    height: 620px;
+  }
+  .cpx {
+    bottom: 104px;
+    gap: 12px;
+  }
+  .cpx > div {
+    align-self: auto;
+  }
+  .cpx .cpa {
+    margin-top: 16px;
+  }
+}
+
+/* ---------- ruled rows ---------- */
+.srow {
+  border-top: 1px solid var(--hair);
+  padding: 20px 0;
+}
+.snm {
+  font: 600 18px/1.4 var(--sans);
+}
+.pts {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+.pts.v {
+  flex-direction: column;
+}
+.pts li {
+  position: relative;
+  padding-left: 16px;
+}
+.pts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 1px;
+  background: var(--bronze-deep);
+}
+.dk .pts li::before {
+  background: var(--champagne);
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+  border-top: 1px solid var(--hair);
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.row:hover,
+.row:focus-visible {
+  background: rgba(91, 58, 41, 0.05);
+}
+.dk .row {
+  border-color: var(--hair-dk);
+}
+.dk .row:hover,
+.dk .row:focus-visible {
+  background: rgba(250, 248, 244, 0.06);
+}
+@media (min-width: 900px) {
+  .srow {
+    padding: 28px 0;
+  }
+  .snm {
+    font-size: 20px;
+  }
+  /* No top margin on desktop: in the prototype `.pg ul { margin: 0 }` outranks
+     `.pts`, and the reference screens show the list directly under the text. */
+  .pts {
+    margin-top: 0;
+    gap: 4px 28px;
+  }
+}
+
+/* ---------- swipe rows ----------
+   Phone: a native horizontal scroller with snap, a count, a progress line and
+   arrows. Desktop: the same children laid out by the page (grid). */
+.snc {
+  display: none;
+}
+@media (max-width: 899px) {
+  .snap {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 var(--gut);
+    scroll-padding-left: var(--gut);
+    scrollbar-width: none;
+    list-style: none;
+    margin: 0;
+  }
+  .snap::-webkit-scrollbar {
+    display: none;
+  }
+  .snap > * {
+    flex: none;
+    width: min(78%, 340px);
+    scroll-snap-align: start;
+  }
+  .snc {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 0 var(--gut);
+  }
+  .snc .cnt {
+    min-width: 56px;
+  }
+  .snc .sbar {
+    flex: 1;
+    height: 1px;
+    background: var(--hair);
+  }
+  .snc .sbar i {
+    display: block;
+    height: 1px;
+    background: var(--bronze-deep);
+    transform-origin: left;
+    transform: scaleX(0.17);
+  }
+  .dk .snc .sbar {
+    background: var(--hair-dk);
+  }
+  .dk .snc .sbar i {
+    background: var(--bronze);
+  }
+  .snc .sbtn {
+    display: flex;
+    gap: 8px;
+  }
+}
+@media (min-width: 900px) {
+  /* three-step rows on Services and Home Renovations */
+  .tri {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 32px var(--gut) 0;
+  }
+}
+
+/* ---------- plates: a carousel with a counter ----------
+   Each layer carries its desktop position (data-d) and phone position
+   (data-m); the set carries the active position (data-at). */
+.plates {
+  touch-action: pan-y;
+}
+.plc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.plc .cnt {
+  min-width: 64px;
+}
+@media (min-width: 900px) {
+  [data-at="0"] > .im > [data-d="0"],
+  [data-at="1"] > .im > [data-d="1"],
+  [data-at="2"] > .im > [data-d="2"],
+  [data-at="3"] > .im > [data-d="3"],
+  [data-at="4"] > .im > [data-d="4"],
+  [data-at="5"] > .im > [data-d="5"],
+  [data-at="6"] > .im > [data-d="6"],
+  [data-at="7"] > .im > [data-d="7"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease;
+  }
+}
+@media (max-width: 899px) {
+  [data-at="0"] > .im > [data-m="0"],
+  [data-at="1"] > .im > [data-m="1"],
+  [data-at="2"] > .im > [data-m="2"],
+  [data-at="3"] > .im > [data-m="3"],
+  [data-at="4"] > .im > [data-m="4"],
+  [data-at="5"] > .im > [data-m="5"],
+  [data-at="6"] > .im > [data-m="6"],
+  [data-at="7"] > .im > [data-m="7"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease;
+  }
+}
+
+/* ---------- process ----------
+   Desktop with motion: a horizontal track driven by vertical scroll.
+   Desktop without motion: a three-column grid.
+   Phone: a vertical list with a line (.mpl) or a swipe row (.snap). */
+.s-pr {
+  padding: 64px 0 56px;
+}
+.prh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 var(--gut);
+}
+.prh .prt {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex: 1;
+}
+.prl,
+.skip {
+  display: none;
+}
+.trk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stp .tx {
+  display: flex;
+  flex-direction: column;
+}
+.stp .sth {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+@media (max-width: 899px) {
+  .live .s-pr {
+    height: auto;
+  }
+  .live .s-pr > .pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .trk.snap {
+    margin-top: 24px;
+    padding: 0 var(--gut);
+  }
+  .trk.snap .im {
+    aspect-ratio: 4 / 5;
+  }
+  .trk.snap .tx {
+    gap: 8px;
+    padding-top: 16px;
+  }
+  /* list with a line */
+  .mpl {
+    margin: 28px var(--gut) 0;
+    padding: 0 0 0 20px;
+    border-left: 1px solid var(--hair-dk);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .mpl .stp {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+  .mpl .stp::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 7px;
+    height: 7px;
+    background: var(--bronze);
+  }
+  .mpl .im {
+    aspect-ratio: 4 / 5;
+  }
+  .mpl .tx {
+    gap: 6px;
+  }
+  .mpl .sth {
+    font-size: 22px;
+  }
+  .mpl .tx p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .pra {
+    margin-top: 20px;
+    padding: 0 var(--gut);
+  }
+}
+@media (min-width: 900px) {
+  .s-pr {
+    padding: 0;
+  }
+  .s-pr .pin {
+    position: relative;
+    padding: 88px 0 88px;
+  }
+  .prh {
+    align-items: center;
+  }
+  .prh .prt {
+    justify-content: flex-start;
+    flex: none;
+  }
+  .prl {
+    display: block;
+    margin: 20px var(--gut) 0;
+    height: 1px;
+    background: var(--hair-dk);
+  }
+  .prl i {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--bronze);
+    transform-origin: left;
+  }
+  .trk {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 24px;
+    padding: 48px var(--gut) 0;
+  }
+  .stp .im {
+    aspect-ratio: 3 / 2;
+  }
+  .stp .tx {
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .stp .tx p {
+    max-width: 420px;
+  }
+  .stp .sth {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: -0.005em;
+  }
+  .stp .sth.big {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    letter-spacing: -0.01em;
+  }
+  .stp.end {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: end;
+    border-top: 1px solid var(--hair-dk);
+    padding-top: 48px;
+  }
+  .stp.end .im {
+    grid-column: 6 / span 7;
+    grid-row: 1;
+    aspect-ratio: 21 / 9;
+  }
+  .stp.end .tx {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+  }
+  /* images inside the track are not revealed one by one */
+  .live .trk .im[data-im]:not(.in) .imz {
+    clip-path: none;
+    transform: none;
+  }
+  .live .trk .im[data-im]:not(.in) {
+    background: var(--beige);
+  }
+  .live .skip {
+    display: inline-flex;
+  }
+  .live .s-pr .pin {
+    padding: 40px 0 0;
+  }
+  .live .trk {
+    display: flex;
+    gap: 120px;
+    width: max-content;
+    padding: 56px var(--gut) 0;
+    will-change: transform;
+  }
+  .live .stp,
+  .live .stp.end {
+    display: flex;
+    gap: 48px;
+    align-items: flex-end;
+    flex: none;
+    border: 0;
+    padding: 0;
+  }
+  .live .stp .im,
+  .live .stp.end .im {
+    aspect-ratio: 4 / 5;
+    width: min(448px, calc((var(--vh) - 330px) * 0.8));
+    flex: none;
+  }
+  .live .stp.end .im {
+    aspect-ratio: 3 / 2;
+    width: min(840px, calc((var(--vh) - 330px) * 1.5));
+  }
+  .live .stp .tx {
+    width: 420px;
+    flex: none;
+    padding: 0 0 4px;
+  }
+}

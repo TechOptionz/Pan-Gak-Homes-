@@ -1,0 +1,388 @@
+/* Services index: page-specific layout. Shared classes are global (src/styles). */
+
+/* ---------- the six rows ---------- */
+.listSec {
+  padding-top: 40px;
+}
+.svRow {
+  grid-template-columns: 28px minmax(0, 1fr) 18px;
+  column-gap: 12px;
+  align-items: start;
+  padding: 18px 0;
+}
+.svNum {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 12px;
+}
+.svName {
+  grid-column: 2;
+  grid-row: 1;
+}
+.svDesc {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 4px;
+}
+.rowArrow {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+}
+
+/* ---------- explorer ---------- */
+.ex {
+  display: flex;
+  flex-direction: column;
+  margin-top: 64px;
+  padding: 56px 0 48px;
+}
+.exIn {
+  display: contents;
+}
+.exNav {
+  order: 1;
+}
+.exLabel {
+  padding: 0 var(--gut);
+}
+.exTabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px var(--gut) 20px;
+  scrollbar-width: none;
+}
+.exTabs::-webkit-scrollbar {
+  display: none;
+}
+.exTab {
+  flex: none;
+  height: 44px;
+  padding: 0 14px;
+  background: none;
+  border: 1px solid rgba(228, 203, 166, 0.5);
+  border-radius: 0;
+  color: var(--champagne);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.exTab.on {
+  background: var(--ivory);
+  color: var(--charcoal);
+  border-color: var(--ivory);
+}
+.exBg {
+  order: 2;
+  position: relative;
+  margin: 0 var(--gut);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--charcoal);
+  touch-action: pan-y;
+}
+.exBg :global(.tn) {
+  display: none;
+}
+.exPanels {
+  order: 3;
+  padding: 0 var(--gut);
+}
+.exPanel {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 24px;
+}
+.exPanel.on {
+  display: flex;
+}
+.exTitle {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+.exText {
+  font-size: var(--fs-b);
+  line-height: var(--lh-b);
+}
+
+/* ---------- which service do I need? ---------- */
+.guideTitle {
+  margin-top: 12px;
+}
+.guide {
+  margin-top: 28px;
+}
+.gRow {
+  grid-template-columns: minmax(0, 1fr) 18px;
+  column-gap: 16px;
+  padding: 16px 0;
+}
+.gQ {
+  grid-column: 1;
+  grid-row: 1;
+  font: 500 18px/1.4 var(--sans);
+}
+.gA {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 4px;
+}
+.gA strong {
+  font-weight: 600;
+}
+.gRow .rowArrow {
+  grid-column: 2;
+}
+
+/* ---------- residential / commercial ---------- */
+.sector {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sector + .sector {
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hair);
+}
+.sectorName {
+  margin-top: 8px;
+}
+
+/* ---------- plan, build, finish ---------- */
+.triLink {
+  margin-top: 4px;
+}
+.triHead {
+  padding-bottom: 16px;
+}
+.triRow {
+  margin-top: 24px;
+}
+.stage {
+  align-self: flex-start;
+}
+.stageName {
+  margin-top: 16px;
+}
+.stageText {
+  margin-top: 6px;
+}
+
+@media (min-width: 900px) {
+  .listSec {
+    padding-top: 72px;
+  }
+  .svRow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+    min-height: 92px;
+    padding: 0;
+  }
+  .svNum {
+    grid-column: 1 / span 1;
+    grid-row: 1;
+    padding-top: 0;
+  }
+  .svName {
+    grid-column: 2 / span 5;
+  }
+  .svDesc {
+    grid-column: 7 / span 5;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .rowArrow,
+  .gRow .rowArrow {
+    grid-column: 12 / span 1;
+    grid-row: 1;
+  }
+
+  /* explorer: names over a full-bleed photograph */
+  .ex {
+    position: relative;
+    display: block;
+    height: clamp(560px, 52.8vw, 880px);
+    margin-top: 120px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .exBg {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    aspect-ratio: auto;
+    background: none;
+  }
+  .exBg :global(.tn) {
+    display: block;
+  }
+  .exIn {
+    position: relative;
+    display: grid;
+    height: 100%;
+    align-items: center;
+  }
+  .exNav {
+    grid-column: 1 / span 4;
+  }
+  .exLabel {
+    padding: 0;
+    margin-bottom: 24px;
+  }
+  .exTabs {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    overflow: visible;
+    padding: 0;
+  }
+  .exTab {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: auto;
+    min-height: 60px;
+    padding: 0;
+    border: 0;
+    font: 500 var(--fs-h3) / 1.2 var(--serif);
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    white-space: normal;
+    transition:
+      color 0.3s,
+      transform 0.3s;
+  }
+  .exTab::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--bronze);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .exTab.on {
+    background: none;
+    color: var(--ivory);
+    transform: translateX(12px);
+  }
+  .exTab.on::before {
+    opacity: 1;
+  }
+  .exPanels {
+    grid-column: 6 / span 6;
+    display: grid;
+    align-items: center;
+    padding: 0;
+  }
+  .exPanel {
+    grid-area: 1 / 1;
+    display: flex;
+    gap: 20px;
+    padding-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s ease,
+      visibility 0s 0.5s;
+  }
+  .exPanel.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease;
+  }
+  .exTitle {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: -0.005em;
+  }
+  .exText {
+    font-size: var(--fs-bl);
+    line-height: var(--lh-bl);
+    max-width: 560px;
+  }
+
+  .guideHead {
+    grid-column: 1 / span 8;
+  }
+  .guideTitle {
+    margin-top: 16px;
+  }
+  .guide {
+    margin-top: 56px;
+  }
+  .gRow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    min-height: 84px;
+    padding: 14px 0;
+  }
+  .gQ {
+    grid-column: 3 / span 4;
+    font-size: 20px;
+  }
+  .gA {
+    grid-column: 7 / span 5;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .sectors {
+    align-items: start;
+  }
+  .sector {
+    gap: 20px;
+    grid-column: 1 / span 6;
+    padding-right: 24px;
+  }
+  .sector + .sector {
+    grid-column: 7 / span 6;
+    margin-top: 0;
+    padding: 0 0 0 24px;
+    border-top: 0;
+    border-left: 1px solid var(--hair);
+  }
+  .sector :global(.b) {
+    max-width: 560px;
+  }
+  .sectorName {
+    margin-top: 12px;
+  }
+
+  .triHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 24px;
+  }
+  .triLink {
+    margin-top: 0;
+  }
+  .triRow {
+    margin-top: 0;
+  }
+  .stageName {
+    margin-top: 20px;
+  }
+  .stageText {
+    margin-top: 8px;
+    max-width: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exTab,
+  .exTab::before,
+  .exPanel,
+  .exPanel.on {
+    transition: none;
+  }
+}
